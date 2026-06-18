@@ -1,94 +1,81 @@
 "use client";
 
 import { motion } from "framer-motion";
-import HeroScene from "./hero-scene";
+import Image from "next/image";
 import { ArrowRight, Play } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-black">
+    <section
+      id="hero"
+      className="relative min-h-screen overflow-hidden bg-[#F8F6F2]"
+    >
+      {/* Background Glow */}
+      <div className="absolute top-0 left-0 w-[700px] h-[700px] bg-[#C89B63]/10 blur-[180px]" />
 
-      {/* Three.js Scene */}
-      <HeroScene />
+      {/* Huge Background Text */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/40 z-10" />
+        <h1 className="text-[120px] md:text-[220px] lg:text-[320px] font-black text-[#C89B63]/5 leading-none select-none">
+          WOOD
+        </h1>
 
-      {/* Luxury Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0f0a07] via-[#0f0a07]/70 to-transparent z-10" />
+      </div>
 
-      {/* Golden Glow */}
-      <div className="absolute top-0 left-0 w-[800px] h-[800px] bg-[#F4C77A]/10 blur-[180px] rounded-full z-10" />
+      <div className="relative z-20 max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
 
-      {/* Content */}
-      <div className="relative z-20">
+        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen pt-28">
 
-        <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
+          {/* LEFT CONTENT */}
+          <div>
 
-          {/* Push content below navbar */}
-          <div className="pt-[50px] md:pt-[80px] lg:pt-[50px]">
-
-
-            {/* Main Heading */}
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 80,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 1,
-              }}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
             >
-              <h1 className="font-black leading-[0.85]">
-
-                <span className="block text-white text-[60px] sm:text-[80px] md:text-[100px] lg:text-[130px] xl:text-[150px]">
-                  DREAMNEST
-                </span>
-
-                <span className="block text-[#F4C77A] text-[60px] sm:text-[80px] md:text-[100px] lg:text-[130px] xl:text-[150px]">
-                  WOOD
-                </span>
-
-              </h1>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C89B63]/20 bg-white shadow-sm text-[#C89B63] text-sm uppercase tracking-[3px]">
+                Luxury Interior Studio
+              </span>
             </motion.div>
 
-            {/* Subtitle */}
-            <motion.p
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
-              transition={{
-                delay: 0.5,
-              }}
-              className="max-w-2xl text-base md:text-lg lg:text-xl text-neutral-300 mt-8 leading-relaxed"
+            <motion.h1
+              initial={{ opacity: 0, y: 80 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1 }}
+              className="mt-8"
             >
-              Transforming houses into timeless luxury living
-              experiences through premium craftsmanship,
-              modern aesthetics and exceptional turnkey
-              execution.
+              <span className="block text-[#1A1A1A] text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9]">
+                Crafted
+              </span>
+
+              <span className="block text-[#C89B63] text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9]">
+                Luxury
+              </span>
+
+              <span className="block text-[#1A1A1A] text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9]">
+                Living
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="max-w-xl text-gray-600 text-lg mt-8 leading-relaxed"
+            >
+              We design extraordinary interiors that blend
+              elegance, comfort and timeless craftsmanship.
+              Creating homes that inspire every day.
             </motion.p>
 
-            {/* Buttons */}
+            {/* CTA */}
             <motion.div
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
-              transition={{
-                delay: 0.8,
-              }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7 }}
               className="flex flex-col sm:flex-row gap-4 mt-10"
             >
-              <button className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#F4C77A] text-black font-bold hover:scale-105 transition-all">
+              <button className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#C89B63] text-white font-semibold hover:scale-105 transition">
 
                 Explore Projects
 
@@ -99,7 +86,7 @@ export default function Hero() {
 
               </button>
 
-              <button className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full border border-white/20 backdrop-blur-xl text-white hover:bg-white/10 transition">
+              <button className="flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white border border-[#C89B63]/20 text-[#1A1A1A] shadow-sm hover:shadow-lg transition">
 
                 <Play size={16} />
 
@@ -109,50 +96,86 @@ export default function Hero() {
             </motion.div>
 
             {/* Stats */}
-            <motion.div
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
-              transition={{
-                delay: 1,
-              }}
-              className="grid grid-cols-2 md:flex gap-8 md:gap-12 mt-16"
-            >
-           
-            </motion.div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14">
+
+              <Stat value="500+" label="Projects" />
+              <Stat value="450+" label="Clients" />
+              <Stat value="10+" label="Years" />
+              <Stat value="2000+" label="Designs" />
+
+            </div>
 
           </div>
 
+          {/* RIGHT IMAGE */}
+         {/* RIGHT IMAGE */}
+<motion.div
+  initial={{ opacity: 0, x: 80 }}
+  animate={{ opacity: 1, x: 0 }}
+  transition={{ duration: 1 }}
+  className="relative"
+>
+  {/* Glow */}
+  <div className="absolute -top-20 -right-20 w-72 h-72 bg-[#C89B63]/20 blur-[120px] rounded-full" />
+
+  {/* Main Image */}
+  <div className="relative h-[550px] md:h-[750px] rounded-[40px] overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.18)]">
+
+    <Image
+      src="/images/ChatGPT Image Jun 18, 2026, 03_58_57 PM.png"
+      alt="Luxury Interior"
+      fill
+      priority
+      className="object-cover"
+    />
+
+    {/* Dark Overlay */}
+    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
+
+    {/* Bottom Content */}
+    <div className="absolute bottom-10 left-10 z-20">
+      <span className="inline-block px-4 py-2 bg-white/20 backdrop-blur-md rounded-full text-white text-xs tracking-[3px] uppercase border border-white/20">
+        Premium Collection
+      </span>
+
+      <h3 className="text-white text-3xl md:text-5xl font-bold mt-5">
+        Timeless Interior
+      </h3>
+
+      <p className="text-white/80 mt-3 max-w-sm">
+        Elegant handcrafted wood interiors designed
+        for luxury living spaces.
+      </p>
+    </div>
+  </div>
+
+
+  
+</motion.div>
+
         </div>
 
       </div>
-
-      {/* Featured Offer */}
-      <div className="absolute bottom-10 right-10 z-30 hidden xl:block">
-
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-6 w-[320px]">
-
-          <p className="text-[#F4C77A] text-xs tracking-[4px] uppercase mb-3">
-            Featured Offer
-          </p>
-
-          <h3 className="text-white text-2xl font-bold">
-            Free Chimney &
-            Smart Lock
-          </h3>
-
-          <p className="text-neutral-400 mt-3">
-            Available with selected DreamNest luxury packages.
-          </p>
-
-        </div>
-
-      </div>
-
     </section>
   );
 }
 
+function Stat({
+  value,
+  label,
+}: {
+  value: string;
+  label: string;
+}) {
+  return (
+    <div>
+      <h3 className="text-[#C89B63] text-3xl font-bold">
+        {value}
+      </h3>
+
+      <p className="text-gray-600 text-sm uppercase tracking-[2px] mt-1">
+        {label}
+      </p>
+    </div>
+  );
+}

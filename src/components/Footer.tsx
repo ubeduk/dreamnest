@@ -1,58 +1,65 @@
 "use client";
 
 import {
-    
   Phone,
   Mail,
   MapPin,
   ArrowUpRight,
 } from "lucide-react";
-import { FaFacebookF, FaInstagram } from "react-icons/fa";
+import {
+  FaFacebookF,
+  FaInstagram,
+} from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#120904] border-t border-[#C89B63]/10">
+    <footer className="relative overflow-hidden bg-[#F8F6F2] border-t border-[#E7DCC8]">
 
       {/* Background Glow */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 left-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#F4C77A]/5 blur-[120px]" />
 
-        <div className="absolute bottom-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#F4C77A]/5 blur-[120px]" />
+        <div className="absolute top-0 left-0 w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-[#C89B63]/10 blur-[150px]" />
+
+        <div className="absolute bottom-0 right-0 w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-[#C89B63]/10 blur-[150px]" />
+
       </div>
 
       <div className="relative z-10">
 
         {/* CTA SECTION */}
-        <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10 py-16 md:py-24 border-b border-[#C89B63]/10">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10 py-16 md:py-24 border-b border-[#E7DCC8]">
 
           <div className="text-center">
 
-            <p className="uppercase tracking-[5px] md:tracking-[8px] text-[#F4C77A] text-xs md:text-sm">
+            <p className="uppercase tracking-[6px] text-[#C89B63] text-xs md:text-sm font-medium">
               DreamNest Wood
             </p>
 
-            <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#FFF5E1] leading-tight">
+            <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A] leading-tight">
               Let's Build Your
-              <span className="block text-[#F4C77A]">
+              <span className="block text-[#C89B63]">
                 Dream Space
               </span>
             </h2>
 
-            <p className="mt-5 max-w-2xl mx-auto text-[#B7A18F] text-sm md:text-lg">
+            <p className="mt-5 max-w-2xl mx-auto text-gray-600 text-sm md:text-lg leading-relaxed">
               Luxury interiors designed with elegance,
               precision and timeless craftsmanship.
             </p>
 
-            <button className="group mt-8 md:mt-10 px-6 md:px-8 py-4 bg-[#F4C77A] rounded-full text-black font-semibold flex items-center gap-2 md:gap-3 mx-auto hover:scale-105 transition">
+            <button className="group mt-8 md:mt-10 px-8 py-4 bg-[#C89B63] rounded-full text-white font-semibold flex items-center gap-3 mx-auto hover:scale-105 transition-all duration-300 shadow-lg">
+
               Book Free Consultation
 
               <ArrowUpRight
                 size={18}
                 className="group-hover:translate-x-1 group-hover:-translate-y-1 transition"
               />
+
             </button>
 
           </div>
+
         </div>
 
         {/* MAIN FOOTER */}
@@ -63,15 +70,15 @@ export default function Footer() {
             {/* BRAND */}
             <div>
 
-              <h3 className="text-3xl md:text-4xl font-bold text-[#F4C77A]">
+              <h3 className="text-3xl md:text-4xl font-black text-[#1A1A1A]">
                 DREAMNEST
               </h3>
 
-              <h3 className="text-3xl md:text-4xl font-bold text-white">
+              <h3 className="text-3xl md:text-4xl font-black text-[#C89B63]">
                 WOOD
               </h3>
 
-              <p className="mt-5 text-[#B7A18F] leading-relaxed text-sm md:text-base">
+              <p className="mt-5 text-gray-600 leading-relaxed text-sm md:text-base">
                 Transforming homes into luxurious living
                 experiences through premium interior design
                 and turnkey solutions.
@@ -82,38 +89,53 @@ export default function Footer() {
             {/* QUICK LINKS */}
             <div>
 
-              <h4 className="text-[#F4C77A] text-lg md:text-xl mb-5">
+              <h4 className="text-[#1A1A1A] font-semibold text-lg md:text-xl mb-5">
                 Quick Links
               </h4>
 
-              <ul className="space-y-3 text-[#B7A18F] text-sm md:text-base">
+              <ul className="space-y-3 text-gray-600 text-sm md:text-base">
 
                 <li>
-                  <a href="#" className="hover:text-[#F4C77A]">
+                  <a
+                    href="/"
+                    className="hover:text-[#C89B63] transition"
+                  >
                     Home
                   </a>
                 </li>
 
                 <li>
-                  <a href="#" className="hover:text-[#F4C77A]">
+                  <a
+                    href="/about"
+                    className="hover:text-[#C89B63] transition"
+                  >
                     About
                   </a>
                 </li>
 
                 <li>
-                  <a href="#" className="hover:text-[#F4C77A]">
+                  <a
+                    href="/services"
+                    className="hover:text-[#C89B63] transition"
+                  >
                     Services
                   </a>
                 </li>
 
                 <li>
-                  <a href="#" className="hover:text-[#F4C77A]">
+                  <a
+                    href="/portfolio"
+                    className="hover:text-[#C89B63] transition"
+                  >
                     Portfolio
                   </a>
                 </li>
 
                 <li>
-                  <a href="#" className="hover:text-[#F4C77A]">
+                  <a
+                    href="/contact"
+                    className="hover:text-[#C89B63] transition"
+                  >
                     Contact
                   </a>
                 </li>
@@ -125,18 +147,18 @@ export default function Footer() {
             {/* SERVICES */}
             <div>
 
-              <h4 className="text-[#F4C77A] text-lg md:text-xl mb-5">
+              <h4 className="text-[#1A1A1A] font-semibold text-lg md:text-xl mb-5">
                 Services
               </h4>
 
-              <ul className="space-y-3 text-[#B7A18F] text-sm md:text-base">
+              <ul className="space-y-3 text-gray-600 text-sm md:text-base">
 
                 <li>2D Design</li>
                 <li>3D Design</li>
-                <li>Furniture</li>
+                <li>Complete Furniture</li>
                 <li>Kitchen Design</li>
-                <li>Lighting</li>
-                <li>Renovation</li>
+                <li>Lighting Design</li>
+                <li>Home Renovation</li>
 
               </ul>
 
@@ -145,45 +167,72 @@ export default function Footer() {
             {/* CONTACT */}
             <div>
 
-              <h4 className="text-[#F4C77A] text-lg md:text-xl mb-5">
+              <h4 className="text-[#1A1A1A] font-semibold text-lg md:text-xl mb-5">
                 Contact
               </h4>
 
-              <div className="space-y-4 text-[#B7A18F] text-sm md:text-base">
+              <div className="space-y-4 text-gray-600 text-sm md:text-base">
 
                 <div className="flex items-start gap-3">
-                  <Phone size={18} className="mt-1" />
-                  <span>+91 9537272095</span>
-                </div>
 
-                <div className="flex items-start gap-3">
-                  <Mail size={18} className="mt-1" />
-                  <span>info@dreamnestwood.com</span>
-                </div>
+                  <div className="w-10 h-10 rounded-xl bg-[#C89B63]/10 flex items-center justify-center shrink-0">
+                    <Phone
+                      size={18}
+                      className="text-[#C89B63]"
+                    />
+                  </div>
 
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} className="mt-1" />
-                  <span>
-                    Gujarat,
-                    India
+                  <span className="pt-2">
+                    +91 9537272095
                   </span>
+
+                </div>
+
+                <div className="flex items-start gap-3">
+
+                  <div className="w-10 h-10 rounded-xl bg-[#C89B63]/10 flex items-center justify-center shrink-0">
+                    <Mail
+                      size={18}
+                      className="text-[#C89B63]"
+                    />
+                  </div>
+
+                  <span className="pt-2">
+                    info@dreamnestwood.com
+                  </span>
+
+                </div>
+
+                <div className="flex items-start gap-3">
+
+                  <div className="w-10 h-10 rounded-xl bg-[#C89B63]/10 flex items-center justify-center shrink-0">
+                    <MapPin
+                      size={18}
+                      className="text-[#C89B63]"
+                    />
+                  </div>
+
+                  <span className="pt-2">
+                    Gujarat, India
+                  </span>
+
                 </div>
 
               </div>
 
               {/* SOCIALS */}
-              <div className="flex gap-3 mt-6">
+              <div className="flex gap-4 mt-8">
 
                 <a
                   href="#"
-                  className="w-11 h-11 rounded-full border border-[#C89B63]/20 flex items-center justify-center hover:bg-[#F4C77A] hover:text-black transition"
+                  className="w-11 h-11 rounded-full bg-white border border-[#E7DCC8] flex items-center justify-center text-[#1A1A1A] hover:bg-[#C89B63] hover:text-white transition-all duration-300 shadow-sm"
                 >
                   <FaInstagram size={18} />
                 </a>
 
                 <a
                   href="#"
-                  className="w-11 h-11 rounded-full border border-[#C89B63]/20 flex items-center justify-center hover:bg-[#F4C77A] hover:text-black transition"
+                  className="w-11 h-11 rounded-full bg-white border border-[#E7DCC8] flex items-center justify-center text-[#1A1A1A] hover:bg-[#C89B63] hover:text-white transition-all duration-300 shadow-sm"
                 >
                   <FaFacebookF size={18} />
                 </a>
@@ -197,18 +246,18 @@ export default function Footer() {
         </div>
 
         {/* COPYRIGHT */}
-        <div className="border-t border-[#C89B63]/10">
+        <div className="border-t border-[#E7DCC8]">
 
-          <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10 py-5">
+          <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10 py-6">
 
             <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
 
-              <p className="text-[#8D7767] text-xs md:text-sm">
+              <p className="text-gray-500 text-xs md:text-sm">
                 © 2026 DreamNest Wood. All Rights Reserved.
               </p>
 
-              <p className="text-[#8D7767] text-xs md:text-sm">
-                Design Your Dream Space
+              <p className="text-gray-500 text-xs md:text-sm">
+                Crafted With ❤️ For Luxury Living
               </p>
 
             </div>
@@ -218,6 +267,7 @@ export default function Footer() {
         </div>
 
       </div>
+
     </footer>
   );
 }

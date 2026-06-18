@@ -1,31 +1,31 @@
-// import Navbar from "../../components/navbar";
-// import Footer from "@/components/Footer";
-// import ServicesHero from "../../components/services-scene";
-// import ServicesShowcase from "../app/services/ServicesShowcase";
-// import ProcessTimeline from "@/sections/services/ProcessTimeline";
-// import WhyChooseUs from "@/sections/services/WhyChooseUs";
-// import ServicesCTA from "@/sections/services/ServicesCTA";
+import Navbar from "../../components/navbar";
+import Footer from "@/components/Footer";
+import ServicesHero from "../../components/services-scene";
+import ServicesShowcase from "../../components/ServicesShowcase";
+import ProcessTimeline from "../../components/ProcessTimeline";
+import WhyChooseUs from "../../components/WhyChooseUs";
+import ServicesCTA from "../../components/ServicesCTA";
 
-// export default function ServicesPage() { 
-//   return (
-//     <>
-//       <Navbar />
+export default function ServicesPage() { 
+  return (
+    <>
+      <Navbar />
 
-//       <main className="bg-[#0f0a07] min-h-screen">
+      <main className="bg-[#0f0a07] min-h-screen">
 
-//         <ServicesHero />
+        <ServicesHero />
 
-//         <ServicesShowcase />
+        <ServicesShowcase />
 
-//         <ProcessTimeline />
+        <ProcessTimeline />
 
-//         <WhyChooseUs />
+        <WhyChooseUs />
 
-//         <ServicesCTA />
+        <ServicesCTA />
 
-//       </main>
+      </main>
 
-//       <Footer />
-//     </>
-//   );
-// }
+      <Footer />
+    </>
+  );
+}

@@ -7,13 +7,13 @@ import { ArrowRight } from "lucide-react";
 const transformations = [
   {
     title: "Luxury Living Room",
-    before: "/images/before-after/living-before.jpg",
-    after: "/images/before-after/living-after.jpg",
+    before: "/images/before1.png",
+    after: "/images/after1.png",
   },
   {
     title: "Modern Kitchen",
-    before: "/images/before-after/kitchen-before.jpg",
-    after: "/images/before-after/kitchen-after.jpg",
+    before: "/images/after2.png",
+    after: "/images/before2.png",
   },
 ];
 
@@ -21,13 +21,15 @@ export default function BeforeAfterSection() {
   return (
     <section
       id="before-after"
-      className="relative py-20 md:py-28 lg:py-32 bg-[#120904] overflow-hidden"
+      className="relative py-20 md:py-28 lg:py-32 bg-[#F8F6F2] overflow-hidden"
     >
       {/* Background Glow */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute left-0 top-0 w-[400px] h-[400px] bg-[#F4C77A]/5 blur-[180px]" />
 
-        <div className="absolute right-0 bottom-0 w-[400px] h-[400px] bg-[#F4C77A]/5 blur-[180px]" />
+        <div className="absolute left-0 top-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
+
+        <div className="absolute right-0 bottom-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
+
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
@@ -42,18 +44,18 @@ export default function BeforeAfterSection() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <p className="text-[#F4C77A] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
+          <p className="text-[#C89B63] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
             Before & After
           </p>
 
-          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#FFF5E1]">
+          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A]">
             Incredible
-            <span className="block text-[#F4C77A]">
+            <span className="block text-[#C89B63]">
               Transformations
             </span>
           </h2>
 
-          <p className="max-w-3xl mx-auto mt-6 text-[#B7A18F] text-sm md:text-lg">
+          <p className="max-w-3xl mx-auto mt-6 text-gray-600 text-sm md:text-lg leading-relaxed">
             See how DreamNest Wood transforms ordinary
             spaces into luxurious dream interiors.
           </p>
@@ -77,7 +79,7 @@ export default function BeforeAfterSection() {
               transition={{
                 delay: index * 0.15,
               }}
-              className="overflow-hidden rounded-[30px] border border-[#C89B63]/20 bg-[#1A0D08]/80 backdrop-blur-xl"
+              className="overflow-hidden rounded-[32px] bg-white border border-[#E7DCC8] shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_25px_80px_rgba(201,155,99,0.15)] transition-all duration-500"
             >
               <div className="grid grid-cols-1 lg:grid-cols-2">
 
@@ -92,8 +94,8 @@ export default function BeforeAfterSection() {
                       className="object-cover"
                     />
 
-                    <div className="absolute top-5 left-5 bg-black/70 backdrop-blur-md px-4 py-2 rounded-full">
-                      <span className="text-white text-sm">
+                    <div className="absolute top-5 left-5 bg-white/90 backdrop-blur-md border border-[#E7DCC8] px-4 py-2 rounded-full shadow-md">
+                      <span className="text-[#1A1A1A] text-sm font-medium">
                         BEFORE
                       </span>
                     </div>
@@ -112,8 +114,8 @@ export default function BeforeAfterSection() {
                       className="object-cover"
                     />
 
-                    <div className="absolute top-5 left-5 bg-[#F4C77A] px-4 py-2 rounded-full">
-                      <span className="text-black text-sm font-semibold">
+                    <div className="absolute top-5 left-5 bg-[#C89B63] px-4 py-2 rounded-full shadow-lg">
+                      <span className="text-white text-sm font-semibold">
                         AFTER
                       </span>
                     </div>
@@ -126,23 +128,25 @@ export default function BeforeAfterSection() {
               {/* Content */}
               <div className="p-6 md:p-8">
 
-                <h3 className="text-2xl md:text-3xl font-bold text-[#FFF5E1]">
+                <h3 className="text-2xl md:text-3xl font-bold text-[#1A1A1A]">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 text-[#B7A18F]">
+                <p className="mt-3 text-gray-600 leading-relaxed">
                   Experience the dramatic transformation
                   delivered through premium design,
                   craftsmanship and luxury execution.
                 </p>
 
-                <button className="group mt-6 inline-flex items-center gap-2 text-[#F4C77A] font-medium">
+                <button className="group mt-6 inline-flex items-center gap-2 text-[#C89B63] font-semibold hover:text-[#B8874A] transition">
+
                   View Full Project
 
                   <ArrowRight
                     size={18}
                     className="group-hover:translate-x-1 transition"
                   />
+
                 </button>
 
               </div>
@@ -165,11 +169,9 @@ export default function BeforeAfterSection() {
           viewport={{ once: true }}
           className="text-center mt-16 md:mt-20"
         >
-
-          <button className="px-8 py-4 bg-[#F4C77A] text-black rounded-full font-semibold hover:scale-105 transition">
+          <button className="px-10 py-4 bg-[#C89B63] text-white rounded-full font-semibold shadow-[0_10px_30px_rgba(201,155,99,0.25)] hover:scale-105 transition-all duration-300">
             Start Your Transformation
           </button>
-
         </motion.div>
 
       </div>

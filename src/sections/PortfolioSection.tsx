@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -7,48 +8,67 @@ const projects = [
   {
     title: "Luxury Living Room",
     category: "Living Room",
-    image: "/images/portfolio/living-room.jpg",
+    image: "/images/living room.png",
   },
   {
     title: "Modern Kitchen",
     category: "Kitchen",
-    image: "/images/portfolio/kitchen.jpg",
+    image: "/images/kitchen.png",
   },
   {
     title: "Premium Bedroom",
     category: "Bedroom",
-    image: "/images/portfolio/bedroom.jpg",
+    image: "/images/bedroom.png",
   },
   {
     title: "Designer Wardrobe",
     category: "Wardrobe",
-    image: "/images/portfolio/wardrobe.jpg",
+    image: "/images/wardrom.png",
   },
   {
     title: "Dining Area",
     category: "Dining",
-    image: "/images/portfolio/dining.jpg",
+    image: "/images/dininghall.png",
   },
   {
     title: "TV Unit Design",
     category: "TV Unit",
-    image: "/images/portfolio/tv-unit.jpg",
+    image: "/images/tvunit.png",
   },
 ];
 
+const categories = [
+  "All",
+  "Living Room",
+  "Kitchen",
+  "Bedroom",
+  "Wardrobe",
+  "Dining",
+  "TV Unit",
+];
+
 export default function PortfolioSection() {
+  const [activeCategory, setActiveCategory] =
+    useState("All");
+
+  const filteredProjects =
+    activeCategory === "All"
+      ? projects
+      : projects.filter(
+          (project) =>
+            project.category === activeCategory
+        );
+
   return (
     <section
       id="portfolio"
-      className="relative py-20 md:py-28 lg:py-32 bg-[#0f0a07] overflow-hidden"
+      className="relative py-20 md:py-28 lg:py-32 bg-[#F8F6F2] overflow-hidden"
     >
       {/* Background Glow */}
       <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute left-0 top-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
 
-        <div className="absolute left-0 top-0 w-[350px] md:w-[500px] h-[350px] md:h-[500px] bg-[#F4C77A]/5 blur-[180px]" />
-
-        <div className="absolute right-0 bottom-0 w-[350px] md:w-[500px] h-[350px] md:h-[500px] bg-[#F4C77A]/5 blur-[180px]" />
-
+        <div className="absolute right-0 bottom-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
@@ -64,38 +84,37 @@ export default function PortfolioSection() {
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          <p className="text-[#F4C77A] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
+          <p className="text-[#C89B63] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
             Our Portfolio
           </p>
 
-          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#FFF5E1]">
+          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A]">
             Luxury Interior
-            <span className="block text-[#F4C77A]">
+            <span className="block text-[#C89B63]">
               Showcase
             </span>
           </h2>
 
-          <p className="max-w-3xl mx-auto mt-6 text-[#B7A18F] text-sm md:text-lg">
+          <p className="max-w-3xl mx-auto mt-6 text-gray-600 text-sm md:text-lg leading-relaxed">
             Explore our collection of beautifully crafted
             luxury interiors and premium living spaces.
           </p>
         </motion.div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-3 mt-10 md:mt-14">
+        <div className="flex flex-wrap justify-center gap-3 mt-12">
 
-          {[
-            "All",
-            "Living Room",
-            "Kitchen",
-            "Bedroom",
-            "Wardrobe",
-            "Dining",
-            "TV Unit",
-          ].map((item) => (
+          {categories.map((item) => (
             <button
               key={item}
-              className="px-5 py-3 rounded-full border border-[#C89B63]/20 text-[#FFF5E1] hover:bg-[#F4C77A] hover:text-black transition-all"
+              onClick={() =>
+                setActiveCategory(item)
+              }
+              className={`px-6 py-3 rounded-full border transition-all duration-300 shadow-sm ${
+                activeCategory === item
+                  ? "bg-[#C89B63] text-white border-[#C89B63]"
+                  : "bg-white border-[#E7DCC8] text-[#1A1A1A] hover:bg-[#C89B63] hover:text-white"
+              }`}
             >
               {item}
             </button>
@@ -104,63 +123,68 @@ export default function PortfolioSection() {
         </div>
 
         {/* Portfolio Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14 md:mt-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-16 md:mt-20">
 
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{
-                opacity: 0,
-                y: 50,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{ once: true }}
-              transition={{
-                delay: index * 0.1,
-              }}
-              className="group overflow-hidden rounded-[30px] border border-[#C89B63]/10 bg-[#1A0D08]"
-            >
-              {/* Image */}
-              <div className="relative overflow-hidden h-[280px] md:h-[350px]">
+          {filteredProjects.map(
+            (project, index) => (
+              <motion.div
+                key={project.title}
+                initial={{
+                  opacity: 0,
+                  y: 50,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{ once: true }}
+                transition={{
+                  delay: index * 0.1,
+                }}
+                whileHover={{
+                  y: -10,
+                }}
+                className="group overflow-hidden rounded-[32px] bg-white border border-[#E7DCC8] shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_25px_80px_rgba(201,155,99,0.15)] transition-all duration-500"
+              >
+                {/* Image */}
+                <div className="relative overflow-hidden h-[280px] md:h-[350px]">
 
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
-              </div>
+                </div>
 
-              {/* Content */}
-              <div className="p-6">
+                {/* Content */}
+                <div className="p-6">
 
-                <span className="text-[#F4C77A] text-xs tracking-[3px] uppercase">
-                  {project.category}
-                </span>
+                  <span className="text-[#C89B63] text-xs tracking-[3px] uppercase font-medium">
+                    {project.category}
+                  </span>
 
-                <h3 className="mt-3 text-2xl font-bold text-[#FFF5E1]">
-                  {project.title}
-                </h3>
+                  <h3 className="mt-3 text-2xl font-bold text-[#1A1A1A]">
+                    {project.title}
+                  </h3>
 
-                <p className="mt-3 text-[#B7A18F] text-sm">
-                  Premium luxury design crafted with
-                  elegance and attention to detail.
-                </p>
+                  <p className="mt-3 text-gray-600 text-sm leading-relaxed">
+                    Premium luxury design crafted with
+                    elegance and attention to detail.
+                  </p>
 
-                <button className="mt-5 text-[#F4C77A] font-medium">
-                  View Project →
-                </button>
+                  <button className="mt-5 text-[#C89B63] font-semibold hover:translate-x-1 transition-all">
+                    View Project →
+                  </button>
 
-              </div>
+                </div>
 
-            </motion.div>
-          ))}
+              </motion.div>
+            )
+          )}
 
         </div>
 
@@ -175,13 +199,11 @@ export default function PortfolioSection() {
             y: 0,
           }}
           viewport={{ once: true }}
-          className="text-center mt-16 md:mt-20"
+          className="text-center mt-20"
         >
-
-          <button className="px-8 py-4 bg-[#F4C77A] text-black rounded-full font-semibold hover:scale-105 transition-all">
+          <button className="px-10 py-4 bg-[#C89B63] text-white rounded-full font-semibold shadow-[0_10px_30px_rgba(201,155,99,0.25)] hover:scale-105 transition-all duration-300">
             View All Projects
           </button>
-
         </motion.div>
 
       </div>

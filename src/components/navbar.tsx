@@ -5,11 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
     {
@@ -32,12 +32,10 @@ export default function Navbar() {
       label: "Portfolio",
       href: "/portfolio",
     },
-   
     {
       label: "Testimonials",
       href: "/testimonials",
     },
-   
   ];
 
   return (
@@ -48,7 +46,7 @@ export default function Navbar() {
 
           <motion.div
             initial={{
-              y: -80,
+              y: -60,
               opacity: 0,
             }}
             animate={{
@@ -58,7 +56,7 @@ export default function Navbar() {
             transition={{
               duration: 0.8,
             }}
-            className="backdrop-blur-2xl bg-black/30 border border-[#F4C77A]/10 rounded-full px-6 lg:px-8 py-3 flex items-center justify-between shadow-[0_10px_50px_rgba(244,199,122,0.08)]"
+            className="bg-white/90 backdrop-blur-2xl border border-[#E7DCC8] rounded-full px-6 lg:px-8 py-3 flex items-center justify-between shadow-[0_20px_60px_rgba(201,168,76,0.12)]"
           >
 
             {/* Logo */}
@@ -68,9 +66,9 @@ export default function Navbar() {
             >
               <motion.div
                 whileHover={{
-                  scale: 1.05,
+                  scale: 1.04,
                 }}
-                className="relative w-[160px] md:w-[180px] lg:w-[220px] h-[55px] md:h-[65px]"
+                className="relative w-[160px] md:w-[190px] lg:w-[220px] h-[55px] md:h-[65px]"
               >
                 <Image
                   src="/images/dreamnest-logo.png"
@@ -89,16 +87,16 @@ export default function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`relative group transition-all duration-300 ${
+                  className={`relative group text-[15px] font-medium transition-all duration-300 ${
                     pathname === item.href
-                      ? "text-[#F4C77A]"
-                      : "text-white hover:text-[#F4C77A]"
+                      ? "text-[#C89B63]"
+                      : "text-[#1A1A1A] hover:text-[#C89B63]"
                   }`}
                 >
                   {item.label}
 
                   <span
-                    className={`absolute left-0 -bottom-2 h-[2px] bg-[#F4C77A] transition-all duration-300 ${
+                    className={`absolute left-0 -bottom-2 h-[2px] bg-[#C89B63] transition-all duration-300 ${
                       pathname === item.href
                         ? "w-full"
                         : "w-0 group-hover:w-full"
@@ -110,7 +108,7 @@ export default function Navbar() {
             </nav>
 
             {/* CTA */}
-            <div className="hidden lg:flex">
+            <div className="hidden lg:flex items-center">
 
               <Link href="/contact">
                 <motion.button
@@ -120,7 +118,7 @@ export default function Navbar() {
                   whileTap={{
                     scale: 0.95,
                   }}
-                  className="px-8 py-3 bg-[#F4C77A] text-black rounded-full font-semibold shadow-[0_0_25px_rgba(244,199,122,0.35)]"
+                  className="px-8 py-3 rounded-full bg-[#C89B63] text-white font-semibold shadow-[0_10px_30px_rgba(201,168,76,0.30)] hover:bg-[#B9924A] transition"
                 >
                   Free Consultation
                 </motion.button>
@@ -130,10 +128,8 @@ export default function Navbar() {
 
             {/* Mobile Toggle */}
             <button
-              onClick={() =>
-                setIsOpen(!isOpen)
-              }
-              className="lg:hidden text-white"
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden text-[#1A1A1A]"
             >
               {isOpen ? (
                 <X size={28} />
@@ -147,75 +143,94 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Drawer */}
-      <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
-          isOpen
-            ? "opacity-100 visible"
-            : "opacity-0 invisible"
-        }`}
-      >
-        <div
-          className="absolute inset-0 bg-black/70 backdrop-blur-md"
-          onClick={() => setIsOpen(false)}
-        />
+      {/* Mobile Menu */}
+      <AnimatePresence>
 
-        <div
-          className={`absolute top-0 right-0 h-full w-[300px] bg-[#120904] border-l border-[#F4C77A]/20 transition-transform duration-300 ${
-            isOpen
-              ? "translate-x-0"
-              : "translate-x-full"
-          }`}
-        >
-          <div className="p-6">
+        {isOpen && (
+          <>
+            {/* Overlay */}
+            <motion.div
+              initial={{
+                opacity: 0,
+              }}
+              animate={{
+                opacity: 1,
+              }}
+              exit={{
+                opacity: 0,
+              }}
+              className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
+              onClick={() => setIsOpen(false)}
+            />
 
-            {/* Mobile Logo */}
-            <div className="relative w-[180px] h-[70px] mb-10">
-              <Image
-                src="/images/dreamnest-logo.png"
-                alt="DreamNest Wood"
-                fill
-                className="object-contain object-left"
-              />
-            </div>
+            {/* Drawer */}
+            <motion.div
+              initial={{
+                x: 320,
+              }}
+              animate={{
+                x: 0,
+              }}
+              exit={{
+                x: 320,
+              }}
+              transition={{
+                duration: 0.3,
+              }}
+              className="fixed top-0 right-0 h-full w-[300px] bg-[#FFFDF9] border-l border-[#E7DCC8] z-50"
+            >
+              <div className="p-6">
 
-            {/* Mobile Links */}
-            <nav className="flex flex-col gap-6">
+                {/* Mobile Logo */}
+                <div className="relative w-[180px] h-[70px] mb-10">
+                  <Image
+                    src="/images/dreamnest-logo.png"
+                    alt="DreamNest Wood"
+                    fill
+                    className="object-contain object-left"
+                  />
+                </div>
 
-              {navItems.map((item) => (
+                {/* Mobile Nav */}
+                <nav className="flex flex-col gap-6">
+
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() =>
+                        setIsOpen(false)
+                      }
+                      className={`text-lg transition ${
+                        pathname === item.href
+                          ? "text-[#C89B63]"
+                          : "text-[#1A1A1A] hover:text-[#C89B63]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+
+                </nav>
+
+                {/* CTA */}
                 <Link
-                  key={item.label}
-                  href={item.href}
+                  href="/contact"
                   onClick={() =>
                     setIsOpen(false)
                   }
-                  className={`text-lg transition ${
-                    pathname === item.href
-                      ? "text-[#F4C77A]"
-                      : "text-white hover:text-[#F4C77A]"
-                  }`}
                 >
-                  {item.label}
+                  <button className="w-full mt-10 py-4 rounded-full bg-[#C89B63] text-white font-semibold">
+                    Free Consultation
+                  </button>
                 </Link>
-              ))}
 
-            </nav>
+              </div>
+            </motion.div>
+          </>
+        )}
 
-            {/* Mobile CTA */}
-            <Link
-              href="/contact"
-              onClick={() =>
-                setIsOpen(false)
-              }
-            >
-              <button className="w-full mt-10 py-4 bg-[#F4C77A] text-black rounded-full font-semibold">
-                Free Consultation
-              </button>
-            </Link>
-
-          </div>
-        </div>
-      </div>
+      </AnimatePresence>
     </>
   );
 }

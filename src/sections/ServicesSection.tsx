@@ -17,68 +17,32 @@ import {
 } from "lucide-react";
 
 const services = [
-  {
-    title: "2D Design",
-    icon: PencilRuler,
-  },
-  {
-    title: "3D Design",
-    icon: LayoutGrid,
-  },
-  {
-    title: "Complete Furniture",
-    icon: Sofa,
-  },
-  {
-    title: "POP Ceiling",
-    icon: Building2,
-  },
-  {
-    title: "Electric Work",
-    icon: Wrench,
-  },
-  {
-    title: "Lighting Work",
-    icon: Lightbulb,
-  },
-  {
-    title: "Sofa With Lounger",
-    icon: Armchair,
-  },
-  {
-    title: "Colour Work",
-    icon: Paintbrush,
-  },
-  {
-    title: "Complete Kitchen",
-    icon: ChefHat,
-  },
-  {
-    title: "Curtains Work",
-    icon: Home,
-  },
-  {
-    title: "Dining Table",
-    icon: Lamp,
-  },
-  {
-    title: "Home Renovation",
-    icon: Hammer,
-  },
+  { title: "2D Design", icon: PencilRuler },
+  { title: "3D Design", icon: LayoutGrid },
+  { title: "Complete Furniture", icon: Sofa },
+  { title: "POP Ceiling", icon: Building2 },
+  { title: "Electric Work", icon: Wrench },
+  { title: "Lighting Work", icon: Lightbulb },
+  { title: "Sofa With Lounger", icon: Armchair },
+  { title: "Colour Work", icon: Paintbrush },
+  { title: "Complete Kitchen", icon: ChefHat },
+  { title: "Curtains Work", icon: Home },
+  { title: "Dining Table", icon: Lamp },
+  { title: "Home Renovation", icon: Hammer },
 ];
 
 export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative py-20 md:py-28 lg:py-32 bg-[#0f0a07] overflow-hidden"
+      className="relative py-20 md:py-28 lg:py-32 bg-[#F8F6F2] overflow-hidden"
     >
       {/* Background Glow */}
       <div className="absolute inset-0 overflow-hidden">
 
-        <div className="absolute top-20 left-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#F4C77A]/5 blur-[180px]" />
+        <div className="absolute top-20 left-0 w-[400px] h-[400px] bg-[#C89B63]/10 blur-[180px]" />
 
-        <div className="absolute bottom-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#F4C77A]/5 blur-[180px]" />
+        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#C89B63]/10 blur-[180px]" />
 
       </div>
 
@@ -92,28 +56,26 @@ export default function ServicesSection() {
           transition={{ duration: 0.8 }}
           className="text-center"
         >
-
-          <p className="text-[#F4C77A] uppercase tracking-[5px] md:tracking-[8px] text-xs md:text-sm">
+          <p className="text-[#C89B63] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
             Our Services
           </p>
 
-          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#FFF5E1]">
+          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A]">
             Luxury Interior
-            <span className="block text-[#F4C77A]">
+            <span className="block text-[#C89B63]">
               Solutions
             </span>
           </h2>
 
-          <p className="max-w-3xl mx-auto mt-6 text-[#B7A18F] text-sm md:text-lg leading-relaxed">
+          <p className="max-w-3xl mx-auto mt-6 text-gray-600 text-sm md:text-lg leading-relaxed">
             From concept to completion, we provide
             comprehensive interior design and turnkey
             solutions tailored to your lifestyle.
           </p>
-
         </motion.div>
 
-        {/* Service Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8 mt-14 md:mt-20">
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 md:mt-20">
 
           {services.map((service, index) => {
             const Icon = service.icon;
@@ -123,7 +85,7 @@ export default function ServicesSection() {
                 key={service.title}
                 initial={{
                   opacity: 0,
-                  y: 60,
+                  y: 50,
                 }}
                 whileInView={{
                   opacity: 1,
@@ -140,37 +102,37 @@ export default function ServicesSection() {
                 className="group relative"
               >
                 {/* Glow */}
-                <div className="absolute inset-0 bg-[#F4C77A]/10 blur-2xl opacity-0 group-hover:opacity-100 transition duration-500" />
+                <div className="absolute inset-0 bg-[#C89B63]/10 blur-2xl opacity-0 group-hover:opacity-100 transition duration-500 rounded-3xl" />
 
                 {/* Card */}
-                <div className="relative h-full bg-[#1A0D08]/80 backdrop-blur-xl border border-[#C89B63]/20 rounded-3xl p-6 md:p-8 overflow-hidden">
+                <div className="relative h-full bg-white border border-[#E7DCC8] rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_rgba(201,155,99,0.15)] transition-all duration-500">
 
                   {/* Corner Decoration */}
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-[#F4C77A]/5 rounded-bl-full" />
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-[#C89B63]/5 rounded-bl-full" />
 
                   {/* Icon */}
-                  <div className="w-14 h-14 rounded-2xl bg-[#F4C77A]/10 border border-[#F4C77A]/20 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-[#C89B63]/10 border border-[#C89B63]/20 flex items-center justify-center">
 
                     <Icon
-                      size={28}
-                      className="text-[#F4C77A]"
+                      size={30}
+                      className="text-[#C89B63]"
                     />
 
                   </div>
 
                   {/* Title */}
-                  <h3 className="mt-6 text-xl md:text-2xl font-semibold text-[#FFF5E1]">
+                  <h3 className="mt-6 text-xl md:text-2xl font-semibold text-[#1A1A1A]">
                     {service.title}
                   </h3>
 
-                  {/* Line */}
-                  <div className="mt-5 w-12 h-[2px] bg-[#F4C77A] transition-all duration-500 group-hover:w-24" />
+                  {/* Divider */}
+                  <div className="mt-5 w-12 h-[2px] bg-[#C89B63] transition-all duration-500 group-hover:w-24" />
 
                   {/* Description */}
-                  <p className="mt-5 text-[#B7A18F] text-sm md:text-base leading-relaxed">
-                    Premium craftsmanship and
-                    elegant execution tailored to
-                    modern luxury living.
+                  <p className="mt-5 text-gray-600 text-sm md:text-base leading-relaxed">
+                    Premium craftsmanship and elegant
+                    execution tailored to modern luxury
+                    living spaces.
                   </p>
 
                 </div>
@@ -192,15 +154,13 @@ export default function ServicesSection() {
           }}
           viewport={{ once: true }}
           transition={{
-            delay: 0.3,
+            delay: 0.2,
           }}
-          className="text-center mt-16 md:mt-24"
+          className="text-center mt-20"
         >
-
-          <button className="px-8 py-4 bg-[#F4C77A] text-black rounded-full font-semibold hover:scale-105 transition">
+          <button className="px-10 py-4 bg-[#C89B63] text-white rounded-full font-semibold shadow-[0_10px_30px_rgba(201,155,99,0.25)] hover:scale-105 transition-all duration-300">
             Get Free Consultation
           </button>
-
         </motion.div>
 
       </div>

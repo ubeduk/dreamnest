@@ -46,14 +46,14 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative py-20 md:py-28 lg:py-32 bg-[#120904] overflow-hidden"
+      className="relative py-20 md:py-28 lg:py-32 bg-[#F8F6F2] overflow-hidden"
     >
       {/* Background Glow */}
       <div className="absolute inset-0 overflow-hidden">
 
-        <div className="absolute left-0 top-0 w-[400px] h-[400px] bg-[#F4C77A]/5 blur-[180px]" />
+        <div className="absolute left-0 top-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
 
-        <div className="absolute right-0 bottom-0 w-[400px] h-[400px] bg-[#F4C77A]/5 blur-[180px]" />
+        <div className="absolute right-0 bottom-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
 
       </div>
 
@@ -69,18 +69,18 @@ export default function TestimonialsSection() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <p className="text-[#F4C77A] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
+          <p className="text-[#C89B63] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
             Testimonials
           </p>
 
-          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#FFF5E1]">
+          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A]">
             What Our
-            <span className="block text-[#F4C77A]">
+            <span className="block text-[#C89B63]">
               Clients Say
             </span>
           </h2>
 
-          <p className="max-w-3xl mx-auto mt-6 text-[#B7A18F] text-sm md:text-lg">
+          <p className="max-w-3xl mx-auto mt-6 text-gray-600 text-sm md:text-lg">
             Trusted by hundreds of homeowners who transformed
             their spaces with DreamNest Wood.
           </p>
@@ -105,16 +105,16 @@ export default function TestimonialsSection() {
                 delay: index * 0.1,
               }}
               whileHover={{
-                y: -8,
+                y: -10,
               }}
-              className="relative bg-[#1A0D08]/80 backdrop-blur-xl border border-[#C89B63]/20 rounded-3xl p-6 md:p-8"
+              className="relative bg-white border border-[#E7DCC8] rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_rgba(201,155,99,0.12)] transition-all duration-500"
             >
               {/* Quote Icon */}
-              <div className="w-14 h-14 rounded-2xl bg-[#F4C77A]/10 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#C89B63]/10 flex items-center justify-center">
 
                 <Quote
                   size={26}
-                  className="text-[#F4C77A]"
+                  className="text-[#C89B63]"
                 />
 
               </div>
@@ -126,26 +126,26 @@ export default function TestimonialsSection() {
                   <Star
                     key={i}
                     size={18}
-                    fill="#F4C77A"
-                    className="text-[#F4C77A]"
+                    fill="#C89B63"
+                    className="text-[#C89B63]"
                   />
                 ))}
 
               </div>
 
               {/* Review */}
-              <p className="mt-5 text-[#B7A18F] leading-relaxed">
+              <p className="mt-5 text-gray-600 leading-relaxed">
                 "{item.review}"
               </p>
 
               {/* User */}
-              <div className="mt-8 border-t border-[#C89B63]/10 pt-5">
+              <div className="mt-8 border-t border-[#E7DCC8] pt-5">
 
-                <h4 className="text-[#FFF5E1] font-semibold text-lg">
+                <h4 className="text-[#1A1A1A] font-semibold text-lg">
                   {item.name}
                 </h4>
 
-                <p className="text-[#F4C77A] text-sm mt-1">
+                <p className="text-[#C89B63] text-sm mt-1 font-medium">
                   {item.role}
                 </p>
 
@@ -169,18 +169,18 @@ export default function TestimonialsSection() {
           viewport={{ once: true }}
           className="mt-16 md:mt-20"
         >
-          <div className="bg-gradient-to-r from-[#2A120A] to-[#3D1D13] border border-[#F4C77A]/20 rounded-[30px] p-8 md:p-12 text-center">
+          <div className="rounded-[35px] bg-gradient-to-r from-[#C89B63] to-[#D9B07A] p-8 md:p-14 text-center shadow-[0_20px_80px_rgba(201,155,99,0.25)]">
 
-            <h3 className="text-3xl md:text-5xl font-bold text-[#FFF5E1]">
+            <h3 className="text-3xl md:text-5xl font-bold text-white">
               450+ Happy Clients
             </h3>
 
-            <p className="mt-4 text-[#B7A18F] max-w-2xl mx-auto">
+            <p className="mt-5 text-white/90 max-w-2xl mx-auto text-base md:text-lg">
               Join hundreds of satisfied homeowners who trusted
               DreamNest Wood to create their dream interiors.
             </p>
 
-            <button className="mt-8 px-8 py-4 bg-[#F4C77A] text-black rounded-full font-semibold hover:scale-105 transition">
+            <button className="mt-8 px-8 py-4 bg-white text-[#C89B63] rounded-full font-semibold hover:scale-105 transition-all duration-300 shadow-lg">
               Start Your Project
             </button>
 
