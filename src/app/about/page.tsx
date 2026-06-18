@@ -7,27 +7,32 @@ export default function AboutPage() {
     <>
       <Navbar />
 
-      <main className="bg-[#0f0a07] min-h-screen overflow-hidden">
+      <main className="bg-[#F8F6F2] min-h-screen overflow-hidden">
 
         {/* Hero Banner */}
-        <section className="relative pt-40 pb-24">
+        <section className="relative pt-40 pb-24 overflow-hidden">
 
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1a0d08] to-[#0f0a07]" />
+          {/* Background */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9] via-[#F8F6F2] to-[#F8F6F2]" />
+
+          <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
+
+          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
 
           <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
 
-            <span className="text-[#F4C77A] uppercase tracking-[6px]">
+            <span className="text-[#C89B63] uppercase tracking-[6px] font-medium">
               About DreamNest
             </span>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mt-6">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-[#1A1A1A] mt-6">
               Crafting
-              <span className="block text-[#F4C77A]">
+              <span className="block text-[#C89B63]">
                 Luxury Spaces
               </span>
             </h1>
 
-            <p className="max-w-3xl text-neutral-400 text-lg mt-8">
+            <p className="max-w-3xl text-gray-600 text-lg mt-8 leading-relaxed">
               Transforming ordinary homes into extraordinary
               living experiences through premium design,
               craftsmanship and innovation.
@@ -37,10 +42,10 @@ export default function AboutPage() {
 
         </section>
 
-        {/* ThreeJS About Section */}
+        {/* About Section */}
         <AboutSection />
 
-        {/* Company Story */}
+        {/* Story Section */}
         <section className="py-24">
 
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -48,24 +53,26 @@ export default function AboutPage() {
             <div className="grid lg:grid-cols-2 gap-16">
 
               <div>
-                <span className="text-[#F4C77A] uppercase tracking-[6px]">
+
+                <span className="text-[#C89B63] uppercase tracking-[6px] font-medium">
                   Our Story
                 </span>
 
-                <h2 className="text-5xl font-bold text-white mt-5">
+                <h2 className="text-5xl font-bold text-[#1A1A1A] mt-5">
                   Building Dream Homes Since 2015
                 </h2>
+
               </div>
 
               <div>
 
-                <p className="text-neutral-400 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed text-lg">
                   DreamNest Wood began with a vision of creating
                   luxurious interiors that combine beauty,
                   functionality and comfort.
                 </p>
 
-                <p className="text-neutral-400 leading-relaxed mt-6">
+                <p className="text-gray-600 leading-relaxed mt-6 text-lg">
                   Today we have successfully completed hundreds
                   of residential and commercial projects while
                   maintaining exceptional quality standards.
@@ -80,31 +87,16 @@ export default function AboutPage() {
         </section>
 
         {/* Stats */}
-        <section className="py-24">
+        <section className="pb-24">
 
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
 
-              <Stat
-                value="500+"
-                label="Projects"
-              />
-
-              <Stat
-                value="450+"
-                label="Happy Clients"
-              />
-
-              <Stat
-                value="10+"
-                label="Years Experience"
-              />
-
-              <Stat
-                value="2000+"
-                label="Design Concepts"
-              />
+              <Stat value="500+" label="Projects" />
+              <Stat value="450+" label="Happy Clients" />
+              <Stat value="10+" label="Years Experience" />
+              <Stat value="2000+" label="Design Concepts" />
 
             </div>
 
@@ -113,13 +105,21 @@ export default function AboutPage() {
         </section>
 
         {/* Why Choose Us */}
-        <section className="py-24 bg-[#120904]">
+        <section className="py-24 bg-[#FFFDF9]">
 
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
-            <h2 className="text-center text-5xl font-bold text-white">
-              Why Choose DreamNest
-            </h2>
+            <div className="text-center">
+
+              <span className="text-[#C89B63] uppercase tracking-[6px]">
+                Why Choose Us
+              </span>
+
+              <h2 className="text-5xl md:text-6xl font-bold text-[#1A1A1A] mt-5">
+                Why Choose DreamNest
+              </h2>
+
+            </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
 
@@ -131,15 +131,17 @@ export default function AboutPage() {
               ].map((item) => (
                 <div
                   key={item}
-                  className="p-8 rounded-3xl border border-[#F4C77A]/10 bg-black/20"
+                  className="bg-white border border-[#E7DCC8] rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300"
                 >
-                  <h3 className="text-white text-xl font-semibold">
+                  <h3 className="text-[#1A1A1A] text-xl font-semibold">
                     {item}
                   </h3>
 
-                  <p className="text-neutral-400 mt-4">
-                    Delivering excellence in every project.
+                  <p className="text-gray-600 mt-4">
+                    Delivering excellence and luxury in every
+                    interior project we undertake.
                   </p>
+
                 </div>
               ))}
 
@@ -150,32 +152,43 @@ export default function AboutPage() {
         </section>
 
         {/* Team */}
-        <section className="py-24">
+        {/* <section className="py-24">
 
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
-            <h2 className="text-center text-5xl font-bold text-white">
-              Meet Our Experts
-            </h2>
+            <div className="text-center">
+
+              <span className="text-[#C89B63] uppercase tracking-[6px]">
+                Our Experts
+              </span>
+
+              <h2 className="text-5xl md:text-6xl font-bold text-[#1A1A1A] mt-5">
+                Meet Our Team
+              </h2>
+
+            </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
 
               {[1, 2, 3, 4].map((item) => (
                 <div
                   key={item}
-                  className="rounded-3xl overflow-hidden bg-[#120904]"
+                  className="rounded-3xl overflow-hidden bg-white border border-[#E7DCC8] shadow-sm hover:shadow-xl transition-all duration-300"
                 >
-                  <div className="h-[350px] bg-[#1f120d]" />
+                  <div className="h-[350px] bg-[#F3EFE8]" />
 
                   <div className="p-6">
-                    <h3 className="text-white text-xl font-semibold">
+
+                    <h3 className="text-[#1A1A1A] text-xl font-semibold">
                       Designer {item}
                     </h3>
 
-                    <p className="text-[#F4C77A] mt-2">
+                    <p className="text-[#C89B63] mt-2 font-medium">
                       Interior Specialist
                     </p>
+
                   </div>
+
                 </div>
               ))}
 
@@ -183,24 +196,28 @@ export default function AboutPage() {
 
           </div>
 
-        </section>
+        </section> */}
 
         {/* CTA */}
-        <section className="py-24">
+        <section className="pb-24">
 
           <div className="max-w-5xl mx-auto px-6">
 
-            <div className="rounded-[40px] border border-[#F4C77A]/10 bg-[#120904] p-12 text-center">
+            <div className="rounded-[40px] bg-gradient-to-r from-[#C89B63] to-[#D9B07A] p-12 md:p-16 text-center shadow-[0_20px_80px_rgba(201,155,99,0.25)]">
 
-              <h2 className="text-5xl font-bold text-white">
-                Ready To Design Your Dream Space?
+              <h2 className="text-4xl md:text-6xl font-bold text-white">
+                Ready To Design
+                <span className="block">
+                  Your Dream Space?
+                </span>
               </h2>
 
-              <p className="text-neutral-400 mt-6">
-                Let us transform your vision into reality.
+              <p className="text-white/90 mt-6 text-lg">
+                Let DreamNest Wood transform your vision
+                into a timeless luxury interior.
               </p>
 
-              <button className="mt-10 px-10 py-4 rounded-full bg-[#F4C77A] text-black font-semibold">
+              <button className="mt-10 px-10 py-4 rounded-full bg-white text-[#C89B63] font-semibold hover:scale-105 transition-all duration-300 shadow-lg">
                 Get Free Consultation
               </button>
 
@@ -225,14 +242,16 @@ function Stat({
   label: string;
 }) {
   return (
-    <div className="text-center">
-      <h3 className="text-5xl font-bold text-[#F4C77A]">
+    <div className="bg-white border border-[#E7DCC8] rounded-3xl p-8 text-center shadow-sm hover:shadow-xl transition-all duration-300">
+
+      <h3 className="text-5xl font-bold text-[#C89B63]">
         {value}
       </h3>
 
-      <p className="text-neutral-400 mt-2">
+      <p className="text-gray-600 mt-3">
         {label}
       </p>
+
     </div>
   );
 }
