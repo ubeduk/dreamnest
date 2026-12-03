@@ -20,11 +20,38 @@ export default function ContactSection() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [emailMode, setEmailMode] = useState<"smtp" | "mailto_fallback" | null>(
+    null
+  );
+  const [mailtoUrl, setMailtoUrl] = useState<string>("");
+  const [errorMsg, setErrorMsg] = useState<string>("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.phone.trim()) return;
-    setSubmitted(true);
+    setSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to send inquiry. Please try WhatsApp.");
+      } else {
+        setEmailMode(data.mode || "mailto_fallback");
+        setMailtoUrl(data.mailtoUrl || "");
+        setSubmitted(true);
+      }
+    } catch {
+      setErrorMsg("Network error. Please try WhatsApp or call us directly.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const whatsappText = encodeURIComponent(
@@ -87,27 +114,62 @@ export default function ContactSection() {
                   Thank You, {formData.name}!
                 </h3>
                 <p className="mt-2 text-sm text-gray-600 leading-relaxed max-w-md mx-auto">
-                  Your consultation request for{" "}
-                  <span className="font-semibold text-[#1A1A1A]">
-                    {formData.projectType}
-                  </span>{" "}
-                  is ready. Send it directly on WhatsApp for an instant response
-                  from our design team.
+                  {emailMode === "smtp" ? (
+                    <>
+                      Your consultation request for{" "}
+                      <span className="font-semibold text-[#1A1A1A]">
+                        {formData.projectType}
+                      </span>{" "}
+                      has been emailed to{" "}
+                      <span className="font-semibold text-[#1A1A1A]">
+                        info@dreamnestwood.com
+                      </span>
+                      . You can also message us on WhatsApp for an immediate reply.
+                    </>
+                  ) : (
+                    <>
+                      Your consultation request for{" "}
+                      <span className="font-semibold text-[#1A1A1A]">
+                        {formData.projectType}
+                      </span>{" "}
+                      is ready. Send it via Email or WhatsApp to connect with our
+                      design team immediately.
+                    </>
+                  )}
                 </p>
-                <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                <div className="mt-6 flex flex-wrap gap-3 justify-center">
                   <a
                     href={`https://wa.me/919537272095?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] text-white rounded-full font-semibold hover:bg-[#1ebe5b] transition"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366] text-white rounded-full text-sm font-semibold hover:bg-[#1ebe5b] transition"
                   >
-                    <MessageCircle size={18} />
-                    Send via WhatsApp
+                    <MessageCircle size={17} />
+                    WhatsApp (+91 9537272095)
                   </a>
+                  <a
+                    href={`https://wa.me/919979909315?text=${whatsappText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366]/10 border border-[#25D366]/40 text-[#1A1A1A] rounded-full text-sm font-semibold hover:bg-[#25D366]/20 transition"
+                  >
+                    <MessageCircle size={17} className="text-[#25D366]" />
+                    WhatsApp (+91 9979909315)
+                  </a>
+                  {mailtoUrl && (
+                    <a
+                      href={mailtoUrl}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#1A1A1A] text-white rounded-full text-sm font-semibold hover:bg-[#C89B63] transition"
+                    >
+                      <Mail size={16} />
+                      Send via Email
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
+                      setEmailMode(null);
                       setFormData({
                         name: "",
                         email: "",
@@ -116,7 +178,7 @@ export default function ContactSection() {
                         message: "",
                       });
                     }}
-                    className="px-6 py-3.5 border border-[#E7DCC8] rounded-full text-sm font-medium text-[#1A1A1A] hover:bg-[#F8F6F2] transition"
+                    className="px-5 py-3 border border-[#E7DCC8] rounded-full text-sm font-medium text-[#1A1A1A] hover:bg-[#F8F6F2] transition"
                   >
                     New Inquiry
                   </button>
@@ -189,11 +251,16 @@ export default function ContactSection() {
                   className="w-full p-5 rounded-2xl bg-[#F8F6F2]/60 border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63] focus:bg-white transition"
                 />
 
+                {errorMsg && (
+                  <p className="text-sm text-red-600 font-medium">{errorMsg}</p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-4 bg-[#1A1A1A] hover:bg-[#C89B63] text-white rounded-full font-semibold transition-colors duration-300 shadow-lg inline-flex items-center justify-center gap-2"
+                  disabled={submitting}
+                  className="w-full py-4 bg-[#1A1A1A] hover:bg-[#C89B63] text-white rounded-full font-semibold transition-colors duration-300 shadow-lg inline-flex items-center justify-center gap-2 disabled:opacity-60"
                 >
-                  Book Free Consultation
+                  {submitting ? "Sending Inquiry..." : "Book Free Consultation"}
                   <ArrowUpRight size={18} />
                 </button>
               </form>

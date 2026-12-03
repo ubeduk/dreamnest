@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import JsonLd from "@/components/JsonLd";
+import AiConcierge from "@/components/AiConcierge";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { getBaseUrl, SITE_INFO } from "@/lib/seo";
 import "./globals.css";
 
@@ -104,6 +106,8 @@ export default function RootLayout({
           `}
         </Script>
         {children}
+        <FloatingWhatsApp />
+        <AiConcierge />
       </body>
     </html>
   );
