@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   verification: {
     google: "Ilq4YmWGM7mLpzlvpw11m5F5qxWvf5DsYOlLBbxwzUY",
   },
+  icons: {
+    icon: "/images/dreamnest-logo.png",
+    shortcut: "/images/dreamnest-logo.png",
+    apple: "/images/dreamnest-logo.png",
+  },
   openGraph: {
     siteName: SITE_INFO.name,
     locale: "en_IN",
