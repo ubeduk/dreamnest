@@ -34,30 +34,15 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="flex items-center gap-5"
             >
-              <div className="relative w-16 h-16 md:w-20 md:h-20 shrink-0">
-                <Image
-                  src="/images/dreamnest-logo.png"
-                  alt="DreamNest Wood"
-                  fill
-                  priority
-                  className="object-contain drop-shadow-sm"
-                />
-              </div>
-
-              <div className="h-12 w-[1.5px] bg-[#C89B63]/40" />
-
-              <div>
-                <p className="text-2xl md:text-3xl font-black tracking-[0.12em] uppercase text-[#1A1A1A] leading-none">
-                  DreamNest <span className="text-[#C89B63]">Wood</span>
-                </p>
-                <div className="flex items-center gap-3 mt-2">
-                  <span className="w-8 h-[1.5px] bg-[#C89B63]" />
-                  <span className="text-[11px] md:text-xs uppercase tracking-[4px] text-gray-500 font-medium">
-                    Luxury Interior Studio · Est. 2015
-                  </span>
-                </div>
+              <p className="text-2xl md:text-3xl font-black tracking-[0.14em] uppercase text-[#1A1A1A] leading-none">
+                DreamNest <span className="text-[#C89B63]">Wood</span>
+              </p>
+              <div className="flex items-center gap-3 mt-3">
+                <span className="w-10 h-[1.5px] bg-[#C89B63]" />
+                <span className="text-[11px] md:text-xs uppercase tracking-[4px] text-gray-500 font-medium">
+                  Luxury Interior Studio · Est. 2015
+                </span>
               </div>
             </motion.div>
 
