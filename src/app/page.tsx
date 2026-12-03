@@ -3,6 +3,7 @@ import Navbar from "../components/navbar";
 import Hero from "../components/hero";
 import HomeExperienceBento from "../components/HomeExperienceBento";
 import BeforeAfterSection from "../sections/BeforeAfterSection";
+import HomeFaqSection, { HOME_FAQS } from "../components/HomeFaqSection";
 import Footer from "../components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
@@ -23,32 +24,14 @@ export const metadata: Metadata = buildPageMetadata({
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Which cities in Gujarat does DreamNest Wood serve?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "DreamNest Wood is based in Bhavnagar, Gujarat and delivers turnkey residential and commercial interior projects across Bhavnagar, Ahmedabad, Surat, Vadodara, Rajkot, and Gandhinagar.",
-      },
+  mainEntity: HOME_FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
     },
-    {
-      "@type": "Question",
-      name: "How long does DreamNest Wood take to complete a home interior project?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Turnkey apartment and villa interiors are typically completed in 45 days from design sign-off, backed by factory CNC fabrication and dedicated on-site supervision.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What materials and warranty does DreamNest Wood provide?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "We build with BWP marine-grade plywood, HDHMR boards, and German soft-close hardware, backed by a 10-year structural warranty and transparent itemized BOQ pricing.",
-      },
-    },
-  ],
+  })),
 };
 
 export default function Home() {
@@ -69,6 +52,9 @@ export default function Home() {
 
       {/* Exclusive Before & After Transformations */}
       <BeforeAfterSection />
+
+      {/* Visible FAQ matching FAQPage JSON-LD for Google & AI Overviews */}
+      <HomeFaqSection />
 
       {/* Footer with Single Consultation CTA */}
       <Footer showCta={true} />
