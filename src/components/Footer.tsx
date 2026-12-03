@@ -12,7 +12,7 @@ import {
   FaInstagram,
 } from "react-icons/fa";
 
-export default function Footer() {
+export default function Footer({ showCta = true }: { showCta?: boolean }) {
   return (
     <footer className="relative overflow-hidden bg-[#F8F6F2] border-t border-[#E7DCC8]">
 
@@ -28,43 +28,45 @@ export default function Footer() {
       <div className="relative z-10">
 
         {/* CTA SECTION */}
-        <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10 py-16 md:py-24 border-b border-[#E7DCC8]">
+        {showCta && (
+          <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10 py-16 md:py-24 border-b border-[#E7DCC8]">
 
-          <div className="text-center">
+            <div className="text-center">
 
-            <p className="uppercase tracking-[6px] text-[#C89B63] text-xs md:text-sm font-medium">
-              DreamNest Wood
-            </p>
+              <p className="uppercase tracking-[6px] text-[#C89B63] text-xs md:text-sm font-medium">
+                DreamNest Wood
+              </p>
 
-            <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A] leading-tight">
-              Let's Build Your
-              <span className="block text-[#C89B63]">
-                Dream Space
-              </span>
-            </h2>
+              <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A] leading-tight">
+                Let's Build Your
+                <span className="block text-[#C89B63]">
+                  Dream Space
+                </span>
+              </h2>
 
-            <p className="mt-5 max-w-2xl mx-auto text-gray-600 text-sm md:text-lg leading-relaxed">
-              Luxury interiors designed with elegance,
-              precision and timeless craftsmanship.
-            </p>
+              <p className="mt-5 max-w-2xl mx-auto text-gray-600 text-sm md:text-lg leading-relaxed">
+                Luxury interiors designed with elegance,
+                precision and timeless craftsmanship.
+              </p>
 
-            <Link
-              href="/contact"
-              className="group mt-8 md:mt-10 px-8 py-4 bg-[#C89B63] rounded-full text-white font-semibold inline-flex items-center gap-3 mx-auto hover:scale-105 transition-all duration-300 shadow-lg"
-            >
+              <Link
+                href="/contact"
+                className="group mt-8 md:mt-10 px-8 py-4 bg-[#C89B63] rounded-full text-white font-semibold inline-flex items-center gap-3 mx-auto hover:scale-105 transition-all duration-300 shadow-lg"
+              >
 
-              Book Free Consultation
+                Book Free Consultation
 
-              <ArrowUpRight
-                size={18}
-                className="group-hover:translate-x-1 group-hover:-translate-y-1 transition"
-              />
+                <ArrowUpRight
+                  size={18}
+                  className="group-hover:translate-x-1 group-hover:-translate-y-1 transition"
+                />
 
-            </Link>
+              </Link>
+
+            </div>
 
           </div>
-
-        </div>
+        )}
 
         {/* MAIN FOOTER */}
         <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10 py-14 md:py-20">

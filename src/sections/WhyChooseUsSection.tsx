@@ -196,40 +196,6 @@ export default function WhyChooseUsSection() {
 
         </div>
 
-        {/* CTA Banner */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 40,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{ once: true }}
-          className="mt-16 md:mt-20"
-        >
-          <div className="rounded-[35px] bg-gradient-to-r from-[#C89B63] to-[#D9B07A] p-8 md:p-14 text-center shadow-[0_20px_80px_rgba(201,155,99,0.25)]">
-
-            <h3 className="text-3xl md:text-5xl font-bold text-white">
-              Ready To Create Your
-              <span className="block">
-                Dream Home?
-              </span>
-            </h3>
-
-            <p className="mt-5 text-white/90 max-w-2xl mx-auto text-base md:text-lg">
-              Partner with DreamNest Wood and transform
-              your vision into a luxurious reality.
-            </p>
-
-            <button className="mt-8 px-8 py-4 bg-white text-[#C89B63] rounded-full font-semibold hover:scale-105 transition-all duration-300 shadow-lg">
-              Get Free Consultation
-            </button>
-
-          </div>
-        </motion.div>
-
       </div>
     </section>
   );

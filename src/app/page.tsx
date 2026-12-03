@@ -46,7 +46,7 @@ export default function Home() {
       <ContactSection />
 
       {/* Footer */}
-      <Footer />
+      <Footer showCta={false} />
 
     </main>
   );

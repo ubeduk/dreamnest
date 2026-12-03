@@ -12,7 +12,7 @@ export default function ContactPage() {
 
       <ContactSection />
 
-      <Footer />
+      <Footer showCta={false} />
     </main>
   );
 }
