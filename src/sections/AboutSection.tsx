@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -83,28 +84,29 @@ export default function AboutSection() {
             </h2>
 
             <p className="mt-6 text-gray-600 text-base md:text-lg leading-relaxed">
-              DreamNest Wood transforms ordinary spaces into
-              extraordinary living experiences through premium
-              interior design, luxury furniture, modular kitchens,
-              lighting concepts and turnkey home solutions.
+              Founded in 2015 in Gujarat, DreamNest Wood transforms
+              apartments, villas, and residences into bespoke living
+              spaces through architectural planning, custom woodwork,
+              modular kitchens, and complete turnkey execution.
             </p>
 
             <p className="mt-5 text-gray-600 text-base md:text-lg leading-relaxed">
-              Every project reflects our dedication to quality,
-              craftsmanship and timeless aesthetics, ensuring
-              every home becomes a masterpiece.
+              We craft every piece using BWP marine-grade plywood,
+              German soft-close hardware, and factory-finished veneers
+              backed by a 10-year structural warranty and dedicated
+              on-site supervision.
             </p>
 
             {/* Features */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 md:mt-10">
 
               {[
-                "2D & 3D Design",
-                "Luxury Furniture",
-                "Modular Kitchen",
-                "POP Ceiling",
-                "Lighting Design",
-                "Curtains Work",
+                "2D Space & 3D Photorealistic Views",
+                "Factory-Finished Modular Kitchens",
+                "Bespoke Wardrobes & Woodwork",
+                "POP False Ceiling & Acoustic Panels",
+                "Architectural & Ambient Lighting",
+                "Soft Furnishings & Custom Curtains",
               ].map((item) => (
                 <div
                   key={item}
@@ -148,7 +150,10 @@ export default function AboutSection() {
             {/* Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 mt-10">
 
-              <button className="group px-6 md:px-8 py-4 bg-[#C89B63] text-white rounded-full font-semibold flex items-center justify-center gap-2 hover:scale-105 transition shadow-lg">
+              <Link
+                href="/portfolio"
+                className="group px-6 md:px-8 py-4 bg-[#C89B63] text-white rounded-full font-semibold flex items-center justify-center gap-2 hover:scale-105 transition shadow-lg"
+              >
 
                 Explore Projects
 
@@ -157,11 +162,14 @@ export default function AboutSection() {
                   className="group-hover:translate-x-1 transition"
                 />
 
-              </button>
+              </Link>
 
-              <button className="px-6 md:px-8 py-4 bg-white border border-[#C89B63]/20 text-[#1A1A1A] rounded-full hover:bg-[#F9F6F0] transition shadow-sm">
+              <Link
+                href="/contact"
+                className="px-6 md:px-8 py-4 bg-white border border-[#C89B63]/20 text-[#1A1A1A] rounded-full hover:bg-[#F9F6F0] transition shadow-sm flex items-center justify-center"
+              >
                 Contact Us
-              </button>
+              </Link>
 
             </div>
 

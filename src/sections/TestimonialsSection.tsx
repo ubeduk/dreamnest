@@ -1,44 +1,45 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 
 const testimonials = [
   {
     name: "Rahul Patel",
-    role: "Home Owner",
+    role: "3 BHK Turnkey Interior • Bhavnagar",
     review:
-      "DreamNest Wood completely transformed our home. The craftsmanship, design quality, and attention to detail exceeded our expectations.",
+      "DreamNest Wood transformed our bare flat into a warm, luxury home in 45 days. The fluted wood paneling and 3D-to-reality accuracy were remarkable.",
   },
   {
     name: "Priya Shah",
-    role: "Villa Owner",
+    role: "4 BHK Villa Interior • Ahmedabad",
     review:
-      "The team delivered a stunning luxury interior exactly as promised. Every corner of our home now feels elegant and premium.",
+      "From the Italian marble dining unit to the cove-lit master suite, every corner reflects thoughtful detailing. Their site team was super responsive.",
   },
   {
     name: "Amit Mehta",
-    role: "Business Owner",
+    role: "Modular Kitchen & Wardrobe • Surat",
     review:
-      "Professional execution from start to finish. The modular kitchen and furniture quality are outstanding.",
+      "Transparent BOQ pricing with zero last-minute surprises. The acrylic modular kitchen and German soft-close channels feel effortless every day.",
   },
   {
     name: "Neha Joshi",
-    role: "Apartment Owner",
+    role: "3 BHK Apartment • Vadodara",
     review:
-      "Exceptional experience. Their design ideas and execution brought our dream home to life beautifully.",
+      "Their 3D renders helped us visualize every laminate and lighting tone beforehand. The final handover matched the renders 100%.",
   },
   {
     name: "Vikas Desai",
-    role: "Home Owner",
+    role: "Duplex Renovation • Rajkot",
     review:
-      "Amazing work and timely delivery. The team handled everything professionally and the final outcome was fantastic.",
+      "Managing civil, electrical, POP ceiling, and custom furniture under one roof saved us months of coordination. Truly turnkey!",
   },
   {
     name: "Riya Patel",
-    role: "Luxury Residence",
+    role: "Luxury Penthouse • Gandhinagar",
     review:
-      "One of the best interior design experiences we've had. Elegant designs with premium finishing.",
+      "Elegant, timeless design without feeling cluttered. Our guests constantly compliment the TV unit and living room lighting.",
   },
 ];
 
@@ -180,9 +181,12 @@ export default function TestimonialsSection() {
               DreamNest Wood to create their dream interiors.
             </p>
 
-            <button className="mt-8 px-8 py-4 bg-white text-[#C89B63] rounded-full font-semibold hover:scale-105 transition-all duration-300 shadow-lg">
+            <Link
+              href="/contact"
+              className="inline-block mt-8 px-8 py-4 bg-white text-[#C89B63] rounded-full font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
+            >
               Start Your Project
-            </button>
+            </Link>
 
           </div>
         </motion.div>

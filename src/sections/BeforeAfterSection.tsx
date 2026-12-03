@@ -1,19 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 const transformations = [
   {
-    title: "Luxury Living Room",
+    title: "Luxury Living Room Makeover",
+    subtitle: "3 BHK Residence • Bhavnagar • Completed in 42 Days",
+    description:
+      "Transformed a bare concrete shell into a warm, inviting living room with fluted oak paneling, custom false ceiling, recessed cove lighting, and bespoke seating.",
     before: "/images/before1.png",
     after: "/images/after1.png",
   },
   {
-    title: "Modern Kitchen",
-    before: "/images/after2.png",
-    after: "/images/before2.png",
+    title: "Modern Modular Kitchen Upgrade",
+    subtitle: "4 BHK Apartment • Ahmedabad • Completed in 28 Days",
+    description:
+      "Replaced a dated, cramped layout with a high-efficiency modular kitchen featuring BWP marine ply carcasses, soft-close drawers, quartz counters, and built-in chimney.",
+    before: "/images/before2.png",
+    after: "/images/after2.png",
   },
 ];
 
@@ -128,17 +135,22 @@ export default function BeforeAfterSection() {
               {/* Content */}
               <div className="p-6 md:p-8">
 
+                <p className="text-xs uppercase tracking-[3px] text-[#C89B63] font-medium mb-2">
+                  {item.subtitle}
+                </p>
+
                 <h3 className="text-2xl md:text-3xl font-bold text-[#1A1A1A]">
                   {item.title}
                 </h3>
 
                 <p className="mt-3 text-gray-600 leading-relaxed">
-                  Experience the dramatic transformation
-                  delivered through premium design,
-                  craftsmanship and luxury execution.
+                  {item.description}
                 </p>
 
-                <button className="group mt-6 inline-flex items-center gap-2 text-[#C89B63] font-semibold hover:text-[#B8874A] transition">
+                <Link
+                  href="/portfolio"
+                  className="group mt-6 inline-flex items-center gap-2 text-[#C89B63] font-semibold hover:text-[#B8874A] transition"
+                >
 
                   View Full Project
 
@@ -147,7 +159,7 @@ export default function BeforeAfterSection() {
                     className="group-hover:translate-x-1 transition"
                   />
 
-                </button>
+                </Link>
 
               </div>
 
@@ -169,9 +181,12 @@ export default function BeforeAfterSection() {
           viewport={{ once: true }}
           className="text-center mt-16 md:mt-20"
         >
-          <button className="px-10 py-4 bg-[#C89B63] text-white rounded-full font-semibold shadow-[0_10px_30px_rgba(201,155,99,0.25)] hover:scale-105 transition-all duration-300">
+          <Link
+            href="/contact"
+            className="inline-block px-10 py-4 bg-[#C89B63] text-white rounded-full font-semibold shadow-[0_10px_30px_rgba(201,155,99,0.25)] hover:scale-105 transition-all duration-300"
+          >
             Start Your Transformation
-          </button>
+          </Link>
         </motion.div>
 
       </div>

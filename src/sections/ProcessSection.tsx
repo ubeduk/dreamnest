@@ -16,42 +16,42 @@ const processSteps = [
     title: "Consultation",
     icon: MessageSquare,
     description:
-      "Understanding your vision, requirements, and lifestyle preferences.",
+      "Site visit, laser measurements, lifestyle discovery, and budget alignment with our senior designer.",
   },
   {
     number: "02",
-    title: "Design",
+    title: "2D & 3D Design",
     icon: PencilRuler,
     description:
-      "Creating premium interior concepts and detailed layouts.",
+      "Vastu-compliant 2D floor plans followed by photorealistic 3D renders of every room and finish.",
   },
   {
     number: "03",
-    title: "Planning",
+    title: "Material Planning",
     icon: ClipboardList,
     description:
-      "Material selection, budgeting, and execution strategy.",
+      "Transparent itemized BOQ, plywood/veneer/laminate selection, and fixed execution timeline.",
   },
   {
     number: "04",
-    title: "Manufacturing",
+    title: "Factory Craft",
     icon: Hammer,
     description:
-      "Crafting furniture and custom interior elements.",
+      "Precision CNC cutting, edge-banding, and modular fabrication in our controlled workshop.",
   },
   {
     number: "05",
-    title: "Installation",
+    title: "Site Installation",
     icon: Wrench,
     description:
-      "Professional on-site execution with precision finishing.",
+      "Dedicated site engineer overseeing civil, electrical, POP, lighting, and furniture fitting.",
   },
   {
     number: "06",
-    title: "Handover",
+    title: "Final Handover",
     icon: Home,
     description:
-      "Delivering your dream home ready to experience.",
+      "Multi-point quality audit, deep cleaning, and key handover with our 10-year structural warranty.",
   },
 ];
 

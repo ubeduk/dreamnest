@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export default function ServicesCTA() {
@@ -26,10 +27,13 @@ export default function ServicesCTA() {
             DreamNest can transform your home into a luxury masterpiece.
           </p>
 
-          <button className="mt-10 inline-flex items-center gap-3 px-8 py-4 bg-[#C8922E] text-white rounded-full font-semibold hover:scale-105 hover:bg-[#B6811E] transition-all duration-300 shadow-lg">
+          <Link
+            href="/contact"
+            className="mt-10 inline-flex items-center gap-3 px-8 py-4 bg-[#C8922E] text-white rounded-full font-semibold hover:scale-105 hover:bg-[#B6811E] transition-all duration-300 shadow-lg"
+          >
             Get Free Consultation
             <ArrowRight size={18} />
-          </button>
+          </Link>
 
         </div>
 

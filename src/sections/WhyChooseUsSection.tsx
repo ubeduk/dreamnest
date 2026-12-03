@@ -35,21 +35,21 @@ const stats = [
 
 const features = [
   {
-    title: "Premium Craftsmanship",
+    title: "10-Year Structural Warranty",
     description:
-      "Every project is executed with exceptional attention to detail and quality.",
+      "We build exclusively with BWP marine-grade plywood, HDHMR boards, and German soft-close hardware backed by a 10-year warranty.",
     icon: Star,
   },
   {
-    title: "End-to-End Solutions",
+    title: "End-to-End Turnkey Delivery",
     description:
-      "From design to installation, we manage every aspect of your project.",
+      "From 2D/3D design and civil work to factory-finished furniture, lighting, and soft furnishings—one dedicated team handles it all.",
     icon: ShieldCheck,
   },
   {
-    title: "Luxury Designs",
+    title: "Transparent Pricing & 45-Day Handover",
     description:
-      "Timeless interiors crafted to elevate your lifestyle and living spaces.",
+      "Itemized BOQ quotes with zero hidden charges and milestone-tracked execution so you move in on schedule.",
     icon: Award,
   },
 ];

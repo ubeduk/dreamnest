@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   Phone,
   Mail,
@@ -47,7 +48,10 @@ export default function Footer() {
               precision and timeless craftsmanship.
             </p>
 
-            <button className="group mt-8 md:mt-10 px-8 py-4 bg-[#C89B63] rounded-full text-white font-semibold flex items-center gap-3 mx-auto hover:scale-105 transition-all duration-300 shadow-lg">
+            <Link
+              href="/contact"
+              className="group mt-8 md:mt-10 px-8 py-4 bg-[#C89B63] rounded-full text-white font-semibold inline-flex items-center gap-3 mx-auto hover:scale-105 transition-all duration-300 shadow-lg"
+            >
 
               Book Free Consultation
 
@@ -56,7 +60,7 @@ export default function Footer() {
                 className="group-hover:translate-x-1 group-hover:-translate-y-1 transition"
               />
 
-            </button>
+            </Link>
 
           </div>
 
@@ -153,12 +157,12 @@ export default function Footer() {
 
               <ul className="space-y-3 text-gray-600 text-sm md:text-base">
 
-                <li>2D Design</li>
-                <li>3D Design</li>
-                <li>Complete Furniture</li>
-                <li>Kitchen Design</li>
-                <li>Lighting Design</li>
-                <li>Home Renovation</li>
+                <li><Link href="/services" className="hover:text-[#C89B63] transition">2D &amp; 3D Design</Link></li>
+                <li><Link href="/services" className="hover:text-[#C89B63] transition">Complete Furniture</Link></li>
+                <li><Link href="/services" className="hover:text-[#C89B63] transition">Modular Kitchen</Link></li>
+                <li><Link href="/services" className="hover:text-[#C89B63] transition">Architectural Lighting</Link></li>
+                <li><Link href="/services" className="hover:text-[#C89B63] transition">POP False Ceiling</Link></li>
+                <li><Link href="/services" className="hover:text-[#C89B63] transition">Turnkey Renovation</Link></li>
 
               </ul>
 

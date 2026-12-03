@@ -198,35 +198,6 @@ export default function AboutPage() {
 
         </section> */}
 
-        {/* CTA */}
-        <section className="pb-24">
-
-          <div className="max-w-5xl mx-auto px-6">
-
-            <div className="rounded-[40px] bg-gradient-to-r from-[#C89B63] to-[#D9B07A] p-12 md:p-16 text-center shadow-[0_20px_80px_rgba(201,155,99,0.25)]">
-
-              <h2 className="text-4xl md:text-6xl font-bold text-white">
-                Ready To Design
-                <span className="block">
-                  Your Dream Space?
-                </span>
-              </h2>
-
-              <p className="text-white/90 mt-6 text-lg">
-                Let DreamNest Wood transform your vision
-                into a timeless luxury interior.
-              </p>
-
-              <button className="mt-10 px-10 py-4 rounded-full bg-white text-[#C89B63] font-semibold hover:scale-105 transition-all duration-300 shadow-lg">
-                Get Free Consultation
-              </button>
-
-            </div>
-
-          </div>
-
-        </section>
-
       </main>
 
       <Footer />

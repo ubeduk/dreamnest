@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 
 export default function Hero() {
@@ -75,7 +76,10 @@ export default function Hero() {
               transition={{ delay: 0.7 }}
               className="flex flex-col sm:flex-row gap-4 mt-10"
             >
-              <button className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#C89B63] text-white font-semibold hover:scale-105 transition">
+              <Link
+                href="/portfolio"
+                className="group flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#C89B63] text-white font-semibold hover:scale-105 transition"
+              >
 
                 Explore Projects
 
@@ -84,15 +88,18 @@ export default function Hero() {
                   className="group-hover:translate-x-1 transition"
                 />
 
-              </button>
+              </Link>
 
-              <button className="flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white border border-[#C89B63]/20 text-[#1A1A1A] shadow-sm hover:shadow-lg transition">
+              <Link
+                href="#before-after"
+                className="flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white border border-[#C89B63]/20 text-[#1A1A1A] shadow-sm hover:shadow-lg transition"
+              >
 
                 <Play size={16} />
 
-                Watch Showreel
+                View Transformations
 
-              </button>
+              </Link>
             </motion.div>
 
             {/* Stats */}

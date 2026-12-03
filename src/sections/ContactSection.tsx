@@ -1,14 +1,34 @@
 "use client";
 
+import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import {
   Phone,
   Mail,
   MapPin,
   MessageCircle,
+  CheckCircle2,
 } from "lucide-react";
 
 export default function ContactSection() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    projectType: "3 BHK Interior",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.phone.trim()) return;
+    setSubmitted(true);
+  };
+
+  const whatsappText = encodeURIComponent(
+    `Hello DreamNest Wood! I would like to book a free interior consultation.\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email || "N/A"}\nProject Type: ${formData.projectType}\nDetails: ${formData.message || "Looking for turnkey interior design."}`
+  );
   return (
     <section
       id="contact"
@@ -71,51 +91,120 @@ export default function ContactSection() {
             <h3 className="text-2xl md:text-3xl font-bold text-[#1A1A1A]">
               Book Free Consultation
             </h3>
+            <p className="mt-2 text-sm text-gray-500">
+              Share your floor plan or requirements and receive a complimentary 2D layout &amp; estimate.
+            </p>
 
-            <form className="space-y-5 mt-8">
+            {submitted ? (
+              <div className="mt-8 rounded-2xl border border-[#C89B63]/30 bg-[#FFFDF9] p-6 text-center">
+                <CheckCircle2 size={40} className="mx-auto text-[#C89B63]" />
+                <h4 className="mt-4 text-xl font-bold text-[#1A1A1A]">
+                  Thank You, {formData.name}!
+                </h4>
+                <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+                  Your consultation request for{" "}
+                  <span className="font-semibold text-[#1A1A1A]">
+                    {formData.projectType}
+                  </span>{" "}
+                  is ready. Send it directly on WhatsApp for an instant response from our design team.
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                  <a
+                    href={`https://wa.me/919537272095?text=${whatsappText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#25D366] text-white rounded-full font-semibold hover:bg-[#1ebe5b] transition"
+                  >
+                    <MessageCircle size={18} />
+                    Send via WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFormData({
+                        name: "",
+                        email: "",
+                        phone: "",
+                        projectType: "3 BHK Interior",
+                        message: "",
+                      });
+                    }}
+                    className="px-6 py-3 border border-[#E7DCC8] rounded-full text-sm font-medium text-[#1A1A1A] hover:bg-[#F8F6F2] transition"
+                  >
+                    New Inquiry
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5 mt-8">
 
-              <input
-                type="text"
-                placeholder="Full Name"
-                className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-              />
+                <input
+                  type="text"
+                  required
+                  value={formData.name}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
+                  placeholder="Full Name *"
+                  className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
+                />
 
-              <input
-                type="email"
-                placeholder="Email Address"
-                className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-              />
+                <input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
+                  placeholder="Email Address"
+                  className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
+                />
 
-              <input
-                type="tel"
-                placeholder="Phone Number"
-                className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-              />
+                <input
+                  type="tel"
+                  required
+                  value={formData.phone}
+                  onChange={(e) =>
+                    setFormData({ ...formData, phone: e.target.value })
+                  }
+                  placeholder="Phone / WhatsApp Number *"
+                  className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
+                />
 
-              <select
-                className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-              >
-                <option>Project Type</option>
-                <option>2 BHK Interior</option>
-                <option>3 BHK Interior</option>
-                <option>4 BHK Interior</option>
-                <option>Villa Interior</option>
-              </select>
+                <select
+                  value={formData.projectType}
+                  onChange={(e) =>
+                    setFormData({ ...formData, projectType: e.target.value })
+                  }
+                  className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
+                >
+                  <option value="2 BHK Interior">2 BHK Interior</option>
+                  <option value="3 BHK Interior">3 BHK Interior</option>
+                  <option value="4 BHK Interior">4 BHK Interior</option>
+                  <option value="Villa Interior">Villa / Bungalow Interior</option>
+                  <option value="Modular Kitchen">Modular Kitchen Only</option>
+                  <option value="Commercial / Office">Commercial / Office Space</option>
+                </select>
 
-              <textarea
-                rows={5}
-                placeholder="Tell us about your project..."
-                className="w-full p-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-              />
+                <textarea
+                  rows={5}
+                  value={formData.message}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  placeholder="Tell us about your home, city, and timeline..."
+                  className="w-full p-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
+                />
 
-              <button
-                type="submit"
-                className="w-full py-4 bg-[#C89B63] text-white rounded-full font-semibold hover:scale-[1.02] transition-all duration-300 shadow-lg"
-              >
-                Send Inquiry
-              </button>
+                <button
+                  type="submit"
+                  className="w-full py-4 bg-[#C89B63] text-white rounded-full font-semibold hover:scale-[1.02] transition-all duration-300 shadow-lg"
+                >
+                  Book Free Consultation
+                </button>
 
-            </form>
+              </form>
+            )}
           </motion.div>
 
           {/* Contact Info */}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   PencilRuler,
@@ -17,18 +18,78 @@ import {
 } from "lucide-react";
 
 const services = [
-  { title: "2D Design", icon: PencilRuler },
-  { title: "3D Design", icon: LayoutGrid },
-  { title: "Complete Furniture", icon: Sofa },
-  { title: "POP Ceiling", icon: Building2 },
-  { title: "Electric Work", icon: Wrench },
-  { title: "Lighting Work", icon: Lightbulb },
-  { title: "Sofa With Lounger", icon: Armchair },
-  { title: "Colour Work", icon: Paintbrush },
-  { title: "Complete Kitchen", icon: ChefHat },
-  { title: "Curtains Work", icon: Home },
-  { title: "Dining Table", icon: Lamp },
-  { title: "Home Renovation", icon: Hammer },
+  {
+    title: "2D Space Planning",
+    description:
+      "Detailed furniture layouts, circulation mapping, and Vastu-aligned floor plans for optimal space utilization.",
+    icon: PencilRuler,
+  },
+  {
+    title: "3D Visualization",
+    description:
+      "Photorealistic 3D renders showing exact lighting, textures, laminates, and finishes before work begins.",
+    icon: LayoutGrid,
+  },
+  {
+    title: "Complete Furniture",
+    description:
+      "Bespoke wardrobes, beds, TV consoles, and storage units crafted with BWP marine ply and German hardware.",
+    icon: Sofa,
+  },
+  {
+    title: "POP False Ceiling",
+    description:
+      "Architectural cove ceilings, layered profiles, and concealed curtain pelmets engineered for clean lines.",
+    icon: Building2,
+  },
+  {
+    title: "Electrical & Automation",
+    description:
+      "Concealed wiring, modular switchboards, inverter routing, and smart home lighting point planning.",
+    icon: Wrench,
+  },
+  {
+    title: "Architectural Lighting",
+    description:
+      "Warm ambient, task, and accent lighting with magnetic tracks, profile LEDs, and statement chandeliers.",
+    icon: Lightbulb,
+  },
+  {
+    title: "Sofa With Lounger",
+    description:
+      "Handcrafted L-shaped and lounger sofas upholstered in stain-resistant performance fabrics and solid wood frames.",
+    icon: Armchair,
+  },
+  {
+    title: "Wall Finishes & Paint",
+    description:
+      "Low-VOC luxury emulsions, Italian texture finishes, fluted panels, and curated accent wall treatments.",
+    icon: Paintbrush,
+  },
+  {
+    title: "Modular Kitchen",
+    description:
+      "Ergonomic L, U, and island kitchens with acrylic/PU shutters, soft-close channels, and built-in appliances.",
+    icon: ChefHat,
+  },
+  {
+    title: "Curtains & Blinds",
+    description:
+      "Motorized and manual sheer-plus-blackout drapery, Roman blinds, and custom upholstery tailored to your palette.",
+    icon: Home,
+  },
+  {
+    title: "Dining & Crockery Units",
+    description:
+      "Italian marble-top dining tables, upholstered chairs, and illuminated glass crockery cabinets.",
+    icon: Lamp,
+  },
+  {
+    title: "Turnkey Renovation",
+    description:
+      "End-to-end civil, flooring, plumbing, and woodwork execution managed under one roof with guaranteed timelines.",
+    icon: Hammer,
+  },
 ];
 
 export default function ServicesSection() {
@@ -130,9 +191,7 @@ export default function ServicesSection() {
 
                   {/* Description */}
                   <p className="mt-5 text-gray-600 text-sm md:text-base leading-relaxed">
-                    Premium craftsmanship and elegant
-                    execution tailored to modern luxury
-                    living spaces.
+                    {service.description}
                   </p>
 
                 </div>
@@ -158,9 +217,12 @@ export default function ServicesSection() {
           }}
           className="text-center mt-20"
         >
-          <button className="px-10 py-4 bg-[#C89B63] text-white rounded-full font-semibold shadow-[0_10px_30px_rgba(201,155,99,0.25)] hover:scale-105 transition-all duration-300">
+          <Link
+            href="/contact"
+            className="inline-block px-10 py-4 bg-[#C89B63] text-white rounded-full font-semibold shadow-[0_10px_30px_rgba(201,155,99,0.25)] hover:scale-105 transition-all duration-300"
+          >
             Get Free Consultation
-          </button>
+          </Link>
         </motion.div>
 
       </div>

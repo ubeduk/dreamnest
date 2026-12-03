@@ -3,36 +3,55 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 const projects = [
   {
     title: "Luxury Living Room",
     category: "Living Room",
+    location: "Bhavnagar • 3 BHK",
+    description:
+      "Fluted teak wall paneling, custom L-shaped lounger sofa, and warm recessed cove lighting.",
     image: "/images/living room.png",
   },
   {
     title: "Modern Kitchen",
     category: "Kitchen",
+    location: "Ahmedabad • 4 BHK",
+    description:
+      "Matte acrylic handleless shutters, quartz countertop, tall pantry unit, and German soft-close channels.",
     image: "/images/kitchen.png",
   },
   {
     title: "Premium Bedroom",
     category: "Bedroom",
+    location: "Surat • Master Suite",
+    description:
+      "Upholstered headboard wall, floating bedside consoles, and layered ambient profile lighting.",
     image: "/images/bedroom.png",
   },
   {
     title: "Designer Wardrobe",
     category: "Wardrobe",
+    location: "Vadodara • Walk-In",
+    description:
+      "Floor-to-ceiling tinted glass and walnut laminate shutters with sensor-activated interior LEDs.",
     image: "/images/wardrom.png",
   },
   {
     title: "Dining Area",
     category: "Dining",
+    location: "Rajkot • Villa",
+    description:
+      "6-seater Italian marble dining ensemble paired with an illuminated glass-front crockery bar.",
     image: "/images/dininghall.png",
   },
   {
     title: "TV Unit Design",
     category: "TV Unit",
+    location: "Gandhinagar • 3 BHK",
+    description:
+      "Book-matched marble backdrop, concealed wiring console, and floating wooden display shelves.",
     image: "/images/tvunit.png",
   },
 ];
@@ -163,22 +182,29 @@ export default function PortfolioSection() {
                 {/* Content */}
                 <div className="p-6">
 
-                  <span className="text-[#C89B63] text-xs tracking-[3px] uppercase font-medium">
-                    {project.category}
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#C89B63] text-xs tracking-[3px] uppercase font-medium">
+                      {project.category}
+                    </span>
+                    <span className="text-xs text-gray-500 font-medium">
+                      {project.location}
+                    </span>
+                  </div>
 
                   <h3 className="mt-3 text-2xl font-bold text-[#1A1A1A]">
                     {project.title}
                   </h3>
 
                   <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                    Premium luxury design crafted with
-                    elegance and attention to detail.
+                    {project.description}
                   </p>
 
-                  <button className="mt-5 text-[#C89B63] font-semibold hover:translate-x-1 transition-all">
+                  <Link
+                    href="/portfolio"
+                    className="inline-block mt-5 text-[#C89B63] font-semibold hover:translate-x-1 transition-all"
+                  >
                     View Project →
-                  </button>
+                  </Link>
 
                 </div>
 
