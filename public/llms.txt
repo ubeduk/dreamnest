@@ -1,0 +1,37 @@
+# DreamNest Wood
+
+> Luxury Interior Design & Turnkey Home Solutions across Gujarat, India (Est. 2015).
+
+DreamNest Wood is a full-service residential and commercial interior design studio headquartered in Bhavnagar, Gujarat, serving homeowners across Bhavnagar, Ahmedabad, Surat, Vadodara, Rajkot, and Gandhinagar.
+
+## Key Facts
+- **Founded:** 2015
+- **Completed Projects:** 500+
+- **Happy Clients:** 450+ (4.9/5 average rating)
+- **Turnkey Delivery Timeline:** 45-day precision handover
+- **Structural Warranty:** 10-year warranty on BWP marine-grade plywood and German soft-close hardware
+- **Pricing Model:** Transparent itemized Bill of Quantities (BOQ) with zero hidden charges
+
+## Core Services
+- 2D Space Planning & Vastu-aligned Floor Plans
+- Photorealistic 3D Interior Visualization
+- Factory-Finished Modular Kitchens (Acrylic, PU, Laminate, BWP Marine Ply)
+- Bespoke Wardrobes & Custom Woodwork
+- POP False Ceilings, Architectural & Cove Lighting
+- Electrical & Smart Home Automation Planning
+- Custom Sofas, Dining Tables, Curtains & Blinds
+- Complete Turnkey Home & Villa Renovation
+
+## Contact
+- **Phone / WhatsApp:** +91 9537272095, +91 9979909315
+- **Email:** info@dreamnestwood.com
+- **Region:** Bhavnagar & Across Gujarat, India
+
+## Pages
+- `/` — Studio Overview, Editorial Showcase & Before/After Transformations
+- `/about` — Studio Story, Craftsmanship Standards & Experience
+- `/services` — Complete Turnkey Interior Services & Materials
+- `/process` — 6-Step Design-to-Handover Workflow
+- `/portfolio` — Completed Residences Across Gujarat
+- `/testimonials` — Verified Client Reviews & Project Stories
+- `/contact` — Free 2D Layout & Estimate Consultation

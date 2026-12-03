@@ -1,10 +1,46 @@
+import type { Metadata } from "next";
 import Navbar from "../../components/navbar";
 import Footer from "@/components/Footer";
 import ProcessSection from "@/sections/ProcessSection";
+import JsonLd from "@/components/JsonLd";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Our 6-Step Design Process | 45-Day Turnkey Interior Execution",
+  description:
+    "Discover DreamNest Wood's 6-step interior workflow: consultation, 2D & 3D design, transparent BOQ planning, factory CNC craft, site installation, and 45-day handover.",
+  path: "/process",
+  keywords: [
+    "interior design process",
+    "45 day interior delivery",
+    "BOQ interior planning Gujarat",
+  ],
+});
 
 export default function ProcessPage() {
+  const howToSchema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How DreamNest Wood Delivers Turnkey Luxury Interiors",
+    description:
+      "A 6-step streamlined interior design and execution workflow from consultation to 45-day handover.",
+    step: [
+      { "@type": "HowToStep", position: 1, name: "Consultation", text: "Site visit, laser measurements, lifestyle discovery, and budget alignment." },
+      { "@type": "HowToStep", position: 2, name: "2D & 3D Design", text: "Vastu-compliant 2D floor plans and photorealistic 3D renders." },
+      { "@type": "HowToStep", position: 3, name: "Material Planning", text: "Transparent itemized BOQ, plywood/veneer selection, and fixed schedule." },
+      { "@type": "HowToStep", position: 4, name: "Factory Craft", text: "Precision CNC cutting, edge-banding, and modular fabrication." },
+      { "@type": "HowToStep", position: 5, name: "Site Installation", text: "Dedicated site engineer overseeing civil, electrical, POP, lighting, and furniture fitting." },
+      { "@type": "HowToStep", position: 6, name: "Final Handover", text: "Multi-point quality audit, deep cleaning, and 10-year structural warranty." },
+    ],
+  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Process", path: "/process" },
+  ]);
+
   return (
     <>
+      <JsonLd data={[howToSchema, breadcrumbSchema]} />
       <Navbar />
 
       <main className="bg-[#F8F6F2] min-h-screen overflow-hidden">

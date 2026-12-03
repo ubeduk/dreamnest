@@ -1,12 +1,63 @@
+import type { Metadata } from "next";
 import Navbar from "../../components/navbar";
 import Footer from "@/components/Footer";
 import ServicesShowcase from "../../components/ServicesShowcase";
 import ProcessTimeline from "../../components/ProcessTimeline";
 import WhyChooseUs from "../../components/WhyChooseUs";
+import JsonLd from "@/components/JsonLd";
+import { buildBreadcrumbSchema, buildPageMetadata, getBaseUrl } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Turnkey Interior Services | Modular Kitchens, Wardrobes & 3D Design",
+  description:
+    "Explore DreamNest Wood services in Gujarat: 2D space planning, 3D visualization, modular kitchens, bespoke wardrobes, POP false ceilings, lighting, and turnkey home renovation.",
+  path: "/services",
+  keywords: [
+    "modular kitchen design Gujarat",
+    "3D interior design Bhavnagar",
+    "custom wardrobe maker Ahmedabad",
+    "POP false ceiling lighting",
+  ],
+  ogImage: "/images/kitchen.png",
+});
 
 export default function ServicesPage() {
+  const baseUrl = getBaseUrl();
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Turnkey Interior Design & Custom Woodwork",
+    provider: {
+      "@id": `${baseUrl}/#organization`,
+    },
+    areaServed: [
+      "Bhavnagar",
+      "Ahmedabad",
+      "Surat",
+      "Vadodara",
+      "Rajkot",
+      "Gandhinagar",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "DreamNest Wood Interior Services",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "2D Space Planning & 3D Visualization" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Factory-Finished Modular Kitchens" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bespoke Wardrobes & Complete Furniture" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "POP False Ceiling & Architectural Lighting" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Turnkey Home & Villa Renovation" } },
+      ],
+    },
+  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
+
   return (
     <>
+      <JsonLd data={[serviceSchema, breadcrumbSchema]} />
       <Navbar />
 
       <main className="bg-[#F8F6F2] min-h-screen overflow-hidden">

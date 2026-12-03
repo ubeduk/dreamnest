@@ -1,10 +1,41 @@
+import type { Metadata } from "next";
 import Navbar from "../../components/navbar";
 import Footer from "@/components/Footer";
 import AboutSection from "@/sections/AboutSection";
+import JsonLd from "@/components/JsonLd";
+import { buildBreadcrumbSchema, buildPageMetadata, getBaseUrl } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "About DreamNest Wood | Luxury Interior Studio Since 2015",
+  description:
+    "Founded in 2015 in Gujarat, DreamNest Wood has delivered 500+ luxury residential and commercial interiors using BWP marine-grade plywood, German hardware, and a 10-year warranty.",
+  path: "/about",
+  keywords: [
+    "about DreamNest Wood",
+    "interior design studio Gujarat",
+    "BWP marine ply furniture",
+  ],
+  ogImage: "/images/about_interior.png",
+});
 
 export default function AboutPage() {
+  const baseUrl = getBaseUrl();
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About DreamNest Wood",
+    url: `${baseUrl}/about`,
+    description:
+      "Story, craftsmanship standards, and 10+ years of turnkey luxury interior experience across Gujarat.",
+  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
+
   return (
     <>
+      <JsonLd data={[aboutSchema, breadcrumbSchema]} />
       <Navbar />
 
       <main className="bg-[#F8F6F2] min-h-screen overflow-hidden">

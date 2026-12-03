@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import { Quote } from "lucide-react";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Client Testimonials & Reviews | 4.9/5 Rated Interior Studio",
+  description:
+    "Read verified client stories from 450+ homeowners across Ahmedabad, Surat, Vadodara, Rajkot, Bhavnagar, and Gandhinagar who transformed their homes with DreamNest Wood.",
+  path: "/testimonials",
+  keywords: [
+    "DreamNest Wood reviews",
+    "interior designer client testimonials Gujarat",
+    "best rated interior studio Bhavnagar",
+  ],
+});
 
 const testimonials = [
   {
@@ -54,8 +69,29 @@ const testimonials = [
 ];
 
 export default function TestimonialsPage() {
+  const reviewSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: testimonials.map((t, index) => ({
+      "@type": "Review",
+      position: index + 1,
+      author: { "@type": "Person", name: t.name },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: t.rating,
+        bestRating: 5,
+      },
+      reviewBody: t.review,
+    })),
+  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Testimonials", path: "/testimonials" },
+  ]);
+
   return (
     <>
+      <JsonLd data={[reviewSchema, breadcrumbSchema]} />
       <Navbar />
 
       <main className="bg-[#F8F6F2] min-h-screen overflow-hidden">
