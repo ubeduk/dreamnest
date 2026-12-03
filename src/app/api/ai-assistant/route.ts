@@ -57,7 +57,35 @@ export async function POST(req: Request) {
       );
     }
 
-    // 1. Live Gemini API if configured
+    // 1. Live Cohere API (v2 Chat) if configured
+    const cohereKey = process.env.COHERE_API_KEY;
+    if (cohereKey) {
+      const res = await fetch("https://api.cohere.com/v2/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${cohereKey}`,
+        },
+        body: JSON.stringify({
+          model: process.env.COHERE_MODEL || "command-a-03-2025",
+          messages: [
+            { role: "system", content: STUDIO_CONTEXT },
+            ...messages.slice(-8),
+          ],
+          max_tokens: 300,
+        }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        const reply =
+          data?.message?.content?.[0]?.text?.trim() ||
+          buildSmartFallbackReply(lastUserMessage);
+        return NextResponse.json({ reply, provider: "cohere" });
+      }
+    }
+
+    // 2. Live Gemini API if configured
     const geminiKey = process.env.GEMINI_API_KEY;
     if (geminiKey) {
       const res = await fetch(
