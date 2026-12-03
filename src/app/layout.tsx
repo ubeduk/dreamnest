@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
     default: `${SITE_INFO.name} | ${SITE_INFO.tagline}`,
-    template: `%s | ${SITE_INFO.name}`,
+    template: "%s",
   },
   description:
     "DreamNest Wood crafts bespoke luxury interiors, modular kitchens, custom wardrobes, and turnkey residential spaces across Bhavnagar, Ahmedabad, Surat, Vadodara, Rajkot, and Gujarat.",
