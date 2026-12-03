@@ -24,8 +24,8 @@ const transformations = [
     subtitle: "4 BHK Apartment • Ahmedabad • Completed in 28 Days",
     description:
       "Replaced a dated, cramped layout with a high-efficiency modular kitchen featuring BWP marine ply carcasses, soft-close drawers, quartz counters, and built-in chimney.",
-    before: "/images/before2.png",
-    after: "/images/after2.png",
+    before: "/images/after2.png",
+    after: "/images/before2.png",
   },
 ];
 

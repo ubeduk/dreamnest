@@ -87,7 +87,7 @@ const projects: Project[] = [
     location: "Ahmedabad • Villa",
     description:
       "High-utility parallel modular kitchen with built-in oven tower, chimney, and pantry pull-outs.",
-    image: "/images/after2.png",
+    image: "/images/before2.png",
   },
 ];
 
