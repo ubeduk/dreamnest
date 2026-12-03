@@ -3,10 +3,14 @@ import Navbar from "../components/navbar";
 import Hero from "../components/hero";
 import HomeExperienceBento from "../components/HomeExperienceBento";
 import BeforeAfterSection from "../sections/BeforeAfterSection";
-import HomeFaqSection, { HOME_FAQS } from "../components/HomeFaqSection";
+import HomeFaqSection from "../components/HomeFaqSection";
 import Footer from "../components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  HOME_FAQS,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "DreamNest Wood | Luxury Interior Design & Turnkey Home Solutions in Gujarat",

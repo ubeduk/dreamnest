@@ -2,30 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
-
-export const HOME_FAQS = [
-  {
-    question: "Which cities in Gujarat does DreamNest Wood serve?",
-    answer:
-      "DreamNest Wood is based in Bhavnagar, Gujarat and delivers turnkey residential and commercial interior projects across Bhavnagar, Ahmedabad, Surat, Vadodara, Rajkot, and Gandhinagar.",
-  },
-  {
-    question:
-      "How long does DreamNest Wood take to complete a home interior project?",
-    answer:
-      "Turnkey apartment and villa interiors are typically completed in 45 days from design sign-off, backed by factory CNC fabrication and dedicated on-site supervision.",
-  },
-  {
-    question: "What materials and warranty does DreamNest Wood provide?",
-    answer:
-      "We build with BWP marine-grade plywood, HDHMR boards, and German soft-close hardware, backed by a 10-year structural warranty and transparent itemized BOQ pricing.",
-  },
-  {
-    question: "Do you provide a free 2D layout and estimate before starting?",
-    answer:
-      "Yes. Share your floor plan on our Contact page or via WhatsApp (+91 9537272095 / +91 9979909315) to receive a complimentary 2D space plan and itemized BOQ estimate.",
-  },
-];
+import { HOME_FAQS } from "@/lib/seo";
 
 export default function HomeFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
