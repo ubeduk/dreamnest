@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "DreamNest Wood | Luxury Interior Design & Turnkey Home Solutions",
   description:
     "DreamNest Wood crafts bespoke luxury interiors, modular kitchens, custom wardrobes, and turnkey residential spaces across Gujarat, India.",
+  verification: {
+    google: "Ilq4YmWGM7mLpzlvpw11m5F5qxWvf5DsYOlLBbxwzUY",
+  },
 };
 
 export default function RootLayout({
