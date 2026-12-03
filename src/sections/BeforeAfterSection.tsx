@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MoveHorizontal } from "lucide-react";
 
 const transformations = [
   {
+    id: "living",
+    tab: "01 · Living Room Makeover",
     title: "Luxury Living Room Makeover",
     subtitle: "3 BHK Residence • Bhavnagar • Completed in 42 Days",
     description:
@@ -15,6 +18,8 @@ const transformations = [
     after: "/images/after1.png",
   },
   {
+    id: "kitchen",
+    tab: "02 · Modular Kitchen Upgrade",
     title: "Modern Modular Kitchen Upgrade",
     subtitle: "4 BHK Apartment • Ahmedabad • Completed in 28 Days",
     description:
@@ -25,149 +30,150 @@ const transformations = [
 ];
 
 export default function BeforeAfterSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [sliderPos, setSliderPos] = useState(52);
+
+  const current = transformations[activeIndex];
+
   return (
     <section
       id="before-after"
-      className="relative py-20 md:py-28 lg:py-32 bg-[#F8F6F2] overflow-hidden"
+      className="relative py-20 md:py-28 bg-[#F8F6F2] overflow-hidden border-t border-[#E7DCC8]/70"
     >
-      {/* Background Glow */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
+        {/* Header Row */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+          <div>
+            <p className="text-[#C89B63] uppercase tracking-[6px] text-xs md:text-sm font-medium">
+              Interactive Comparison
+            </p>
+            <h2 className="mt-3 font-editorial text-4xl md:text-6xl font-semibold text-[#1A1A1A] leading-tight">
+              Incredible{" "}
+              <span className="italic font-normal text-[#C89B63]">
+                Transformations
+              </span>
+            </h2>
+          </div>
 
-        <div className="absolute left-0 top-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
-
-        <div className="absolute right-0 bottom-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
-
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
-
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <p className="text-[#C89B63] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
-            Before & After
-          </p>
-
-          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A]">
-            Incredible
-            <span className="block text-[#C89B63]">
-              Transformations
-            </span>
-          </h2>
-
-          <p className="max-w-3xl mx-auto mt-6 text-gray-600 text-sm md:text-lg leading-relaxed">
-            See how DreamNest Wood transforms ordinary
-            spaces into luxurious dream interiors.
-          </p>
-        </motion.div>
-
-        {/* Transformation Cards */}
-        <div className="space-y-12 mt-16 md:mt-20">
-
-          {transformations.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{
-                opacity: 0,
-                y: 50,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{ once: true }}
-              transition={{
-                delay: index * 0.15,
-              }}
-              className="overflow-hidden rounded-[32px] bg-white border border-[#E7DCC8] shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_25px_80px_rgba(201,155,99,0.15)] transition-all duration-500"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-
-                {/* Before */}
-                <div className="relative">
-                  <div className="relative h-[280px] md:h-[450px]">
-
-                    <Image
-                      src={item.before}
-                      alt="Before"
-                      fill
-                      className="object-cover"
-                    />
-
-                    <div className="absolute top-5 left-5 bg-white/90 backdrop-blur-md border border-[#E7DCC8] px-4 py-2 rounded-full shadow-md">
-                      <span className="text-[#1A1A1A] text-sm font-medium">
-                        BEFORE
-                      </span>
-                    </div>
-
-                  </div>
-                </div>
-
-                {/* After */}
-                <div className="relative">
-                  <div className="relative h-[280px] md:h-[450px]">
-
-                    <Image
-                      src={item.after}
-                      alt="After"
-                      fill
-                      className="object-cover"
-                    />
-
-                    <div className="absolute top-5 left-5 bg-[#C89B63] px-4 py-2 rounded-full shadow-lg">
-                      <span className="text-white text-sm font-semibold">
-                        AFTER
-                      </span>
-                    </div>
-
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Content */}
-              <div className="p-6 md:p-8">
-
-                <p className="text-xs uppercase tracking-[3px] text-[#C89B63] font-medium mb-2">
-                  {item.subtitle}
-                </p>
-
-                <h3 className="text-2xl md:text-3xl font-bold text-[#1A1A1A]">
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 text-gray-600 leading-relaxed">
-                  {item.description}
-                </p>
-
-                <Link
-                  href="/portfolio"
-                  className="group mt-6 inline-flex items-center gap-2 text-[#C89B63] font-semibold hover:text-[#B8874A] transition"
-                >
-
-                  View Full Project
-
-                  <ArrowRight
-                    size={18}
-                    className="group-hover:translate-x-1 transition"
-                  />
-
-                </Link>
-
-              </div>
-
-            </motion.div>
-          ))}
-
+          {/* Project Switcher Tabs */}
+          <div className="flex flex-wrap gap-3">
+            {transformations.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveIndex(idx);
+                  setSliderPos(52);
+                }}
+                className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all border ${
+                  activeIndex === idx
+                    ? "bg-[#1A1A1A] text-white border-[#1A1A1A] shadow-md"
+                    : "bg-white text-[#1A1A1A] border-[#E7DCC8] hover:border-[#C89B63]"
+                }`}
+              >
+                {item.tab}
+              </button>
+            ))}
+          </div>
         </div>
 
+        {/* Interactive Split Comparison Card */}
+        <motion.div
+          key={current.id}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="rounded-[34px] bg-white border border-[#E7DCC8] p-4 md:p-6 shadow-[0_20px_70px_rgba(0,0,0,0.06)]"
+        >
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            {/* Drag Slider Canvas */}
+            <div className="lg:col-span-8 relative h-[320px] sm:h-[420px] md:h-[480px] rounded-[24px] overflow-hidden select-none">
+              {/* AFTER (Base Full Image) */}
+              <Image
+                src={current.after}
+                alt={`${current.title} After`}
+                fill
+                className="object-cover"
+              />
+
+              {/* BEFORE (Clipped Overlay) */}
+              <div
+                className="absolute inset-0 overflow-hidden"
+                style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+              >
+                <Image
+                  src={current.before}
+                  alt={`${current.title} Before`}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              {/* Labels */}
+              <span className="pointer-events-none absolute top-4 left-4 z-10 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[#1A1A1A] text-xs font-bold tracking-[2px] border border-[#E7DCC8]">
+                BEFORE
+              </span>
+              <span className="pointer-events-none absolute top-4 right-4 z-10 px-4 py-1.5 rounded-full bg-[#C89B63] text-white text-xs font-bold tracking-[2px] shadow">
+                AFTER
+              </span>
+
+              {/* Vertical Divider & Drag Handle */}
+              <div
+                className="pointer-events-none absolute top-0 bottom-0 z-20 w-[2px] bg-white shadow-[0_0_12px_rgba(0,0,0,0.4)]"
+                style={{ left: `${sliderPos}%` }}
+              >
+                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#C89B63] border-2 border-white text-white flex items-center justify-center shadow-xl">
+                  <MoveHorizontal size={18} />
+                </div>
+              </div>
+
+              {/* Accessible Range Input */}
+              <input
+                type="range"
+                min={5}
+                max={95}
+                value={sliderPos}
+                aria-label="Slide to compare before and after"
+                onChange={(e) => setSliderPos(Number(e.target.value))}
+                className="absolute inset-0 z-30 w-full h-full opacity-0 cursor-ew-resize"
+              />
+            </div>
+
+            {/* Project Editorial Details */}
+            <div className="lg:col-span-4 p-3 md:p-5 flex flex-col justify-between">
+              <div>
+                <p className="text-xs uppercase tracking-[3px] text-[#C89B63] font-semibold">
+                  {current.subtitle}
+                </p>
+
+                <h3 className="mt-3 font-editorial text-3xl md:text-4xl font-semibold text-[#1A1A1A] leading-tight">
+                  {current.title}
+                </h3>
+
+                <div className="w-12 h-[2px] bg-[#C89B63] my-5" />
+
+                <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                  {current.description}
+                </p>
+
+                <p className="mt-5 text-xs text-gray-400 uppercase tracking-[2px]">
+                  ← Drag slider to compare →
+                </p>
+              </div>
+
+              <Link
+                href="/portfolio"
+                className="group mt-8 inline-flex items-center gap-2 text-[#1A1A1A] font-semibold hover:text-[#C89B63] transition-colors"
+              >
+                View Full Project
+                <ArrowRight
+                  size={18}
+                  className="text-[#C89B63] group-hover:translate-x-1 transition-transform"
+                />
+              </Link>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

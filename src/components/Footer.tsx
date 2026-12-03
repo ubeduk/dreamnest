@@ -37,9 +37,9 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
                 DreamNest Wood
               </p>
 
-              <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A] leading-tight">
+              <h2 className="mt-4 font-editorial text-4xl md:text-6xl lg:text-7xl font-semibold text-[#1A1A1A] leading-tight">
                 Let's Build Your
-                <span className="block text-[#C89B63]">
+                <span className="block italic font-normal text-[#C89B63]">
                   Dream Space
                 </span>
               </h2>

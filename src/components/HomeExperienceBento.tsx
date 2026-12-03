@@ -37,17 +37,19 @@ const pillars = [
 
 export default function HomeExperienceBento() {
   return (
-    <section className="relative py-20 md:py-28 bg-[#F8F6F2] overflow-hidden">
+    <section className="relative py-20 md:py-28 bg-[#F8F6F2] overflow-hidden border-t border-[#E7DCC8]/70">
       <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
-        {/* Top Row: Editorial Header + Quick Portfolio Link */}
+        {/* Editorial Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
             <p className="text-[#C89B63] uppercase tracking-[6px] text-xs md:text-sm font-medium">
               The DreamNest Standard
             </p>
-            <h2 className="mt-3 text-4xl md:text-6xl font-bold text-[#1A1A1A] leading-tight">
-              Everything Your Home
-              <span className="block text-[#C89B63]">Deserves</span>
+            <h2 className="mt-3 font-editorial text-4xl md:text-6xl font-semibold text-[#1A1A1A] leading-tight">
+              Everything Your Home{" "}
+              <span className="italic font-normal text-[#C89B63]">
+                Deserves
+              </span>
             </h2>
           </div>
 
@@ -59,12 +61,12 @@ export default function HomeExperienceBento() {
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Featured Portfolio Card */}
+          {/* Featured Portfolio Card */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-7 relative rounded-[32px] overflow-hidden border border-[#E7DCC8] min-h-[380px] md:min-h-[440px] group shadow-[0_10px_40px_rgba(0,0,0,0.06)]"
+            className="lg:col-span-7 relative rounded-[32px] overflow-hidden border border-[#E7DCC8] min-h-[380px] md:min-h-[450px] group shadow-[0_15px_50px_rgba(0,0,0,0.06)]"
           >
             <Image
               src="/images/living room.png"
@@ -72,29 +74,29 @@ export default function HomeExperienceBento() {
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
             <div className="relative z-10 h-full flex flex-col justify-between p-7 md:p-10">
               <div className="flex items-center justify-between">
-                <span className="px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs uppercase tracking-[3px]">
+                <span className="px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs uppercase tracking-[3px]">
                   Selected Works
                 </span>
-                <span className="text-white/80 text-xs uppercase tracking-[2px]">
+                <span className="text-white/85 text-xs uppercase tracking-[2px] font-medium">
                   500+ Homes
                 </span>
               </div>
 
               <div>
-                <h3 className="text-3xl md:text-4xl font-bold text-white">
+                <h3 className="font-editorial text-3xl md:text-5xl font-semibold text-white leading-tight">
                   Signature Residences Across Gujarat
                 </h3>
-                <p className="mt-3 text-white/80 text-sm md:text-base max-w-lg">
+                <p className="mt-3 text-white/85 text-sm md:text-base max-w-lg">
                   Browse living rooms, modular kitchens, master suites, and
                   custom wardrobes from Bhavnagar, Ahmedabad, Surat, and beyond.
                 </p>
                 <Link
                   href="/portfolio"
-                  className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C89B63] text-white font-semibold text-sm hover:scale-105 transition"
+                  className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C89B63] text-white font-semibold text-sm hover:bg-white hover:text-[#1A1A1A] transition-colors shadow-lg"
                 >
                   View Full Portfolio
                   <ArrowUpRight size={16} />
@@ -103,13 +105,13 @@ export default function HomeExperienceBento() {
             </div>
           </motion.div>
 
-          {/* Right Featured Client Story Card */}
+          {/* Featured Client Story Card */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="lg:col-span-5 rounded-[32px] bg-white border border-[#E7DCC8] p-7 md:p-10 flex flex-col justify-between shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
+            className="lg:col-span-5 rounded-[32px] bg-white border border-[#E7DCC8] p-7 md:p-10 flex flex-col justify-between shadow-[0_15px_50px_rgba(0,0,0,0.04)]"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -123,10 +125,14 @@ export default function HomeExperienceBento() {
                 </div>
               </div>
 
-              <p className="mt-6 text-[#1A1A1A] text-lg md:text-xl font-medium leading-relaxed">
-                &ldquo;DreamNest Wood transformed our bare flat into a warm,
-                luxury home in 45 days. The fluted wood paneling and
-                3D-to-reality accuracy were remarkable.&rdquo;
+              <span className="block font-editorial text-6xl text-[#C89B63]/30 leading-none mt-4">
+                &ldquo;
+              </span>
+
+              <p className="font-editorial italic text-[#1A1A1A] text-2xl md:text-[26px] leading-snug -mt-3">
+                DreamNest Wood transformed our bare flat into a warm, luxury
+                home in 45 days. The fluted wood paneling and 3D-to-reality
+                accuracy were remarkable.
               </p>
             </div>
 
@@ -140,7 +146,7 @@ export default function HomeExperienceBento() {
 
               <Link
                 href="/testimonials"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C89B63] hover:translate-x-0.5 transition"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C89B63] hover:text-[#1A1A1A] transition-colors"
               >
                 All Stories
                 <ArrowUpRight size={16} />
@@ -154,23 +160,26 @@ export default function HomeExperienceBento() {
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
-                className="lg:col-span-4 rounded-[28px] bg-white border border-[#E7DCC8] p-7 hover:shadow-[0_20px_60px_rgba(201,155,99,0.12)] transition-all duration-300 flex flex-col justify-between"
+                className="lg:col-span-4 group rounded-[28px] bg-white border border-[#E7DCC8] p-7 hover:border-[#C89B63] hover:shadow-[0_20px_60px_rgba(201,155,99,0.12)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs uppercase tracking-[3px] text-[#C89B63] font-semibold">
                       {item.eyebrow}
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-[#C89B63]/10 flex items-center justify-center">
-                      <Icon size={18} className="text-[#C89B63]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#F8F6F2] border border-[#E7DCC8] flex items-center justify-center group-hover:bg-[#C89B63] group-hover:border-[#C89B63] transition-colors">
+                      <Icon
+                        size={18}
+                        className="text-[#C89B63] group-hover:text-white transition-colors"
+                      />
                     </div>
                   </div>
 
-                  <h3 className="mt-5 text-2xl font-bold text-[#1A1A1A]">
+                  <h3 className="mt-5 font-editorial text-3xl font-semibold text-[#1A1A1A]">
                     {item.title}
                   </h3>
 
@@ -181,10 +190,10 @@ export default function HomeExperienceBento() {
 
                 <Link
                   href={item.href}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#C89B63] hover:gap-3 transition-all"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#1A1A1A] group-hover:text-[#C89B63] transition-colors"
                 >
                   {item.cta}
-                  <ArrowUpRight size={16} />
+                  <ArrowUpRight size={16} className="text-[#C89B63]" />
                 </Link>
               </motion.div>
             );

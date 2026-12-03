@@ -60,29 +60,27 @@ export default function TestimonialsPage() {
 
       <main className="bg-[#F8F6F2] min-h-screen overflow-hidden">
         {/* Hero */}
-        <section className="relative pt-40 pb-20 overflow-hidden">
-          <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
-          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
-
+        <section className="relative pt-40 pb-16 overflow-hidden">
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-            <p className="text-[#C89B63] uppercase tracking-[8px] text-sm font-medium">
-              Client Stories
-            </p>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[#E7DCC8]">
+              <div>
+                <p className="text-[#C89B63] uppercase tracking-[8px] text-xs md:text-sm font-medium">
+                  Client Stories
+                </p>
 
-            <h1 className="text-[#1A1A1A] font-black leading-[0.9] mt-6">
-              <span className="block text-6xl md:text-8xl lg:text-9xl">
-                Happy
-              </span>
+                <h1 className="font-editorial text-[#1A1A1A] font-semibold leading-[0.95] mt-5 text-6xl md:text-8xl">
+                  Happy{" "}
+                  <span className="italic font-normal text-[#C89B63]">
+                    Clients
+                  </span>
+                </h1>
+              </div>
 
-              <span className="block text-[#C89B63] text-6xl md:text-8xl lg:text-9xl">
-                Clients
-              </span>
-            </h1>
-
-            <p className="max-w-3xl mt-8 text-gray-600 text-lg leading-relaxed">
-              Hear from homeowners across Gujarat who trusted DreamNest Wood to
-              design, craft, and deliver their dream living spaces.
-            </p>
+              <p className="max-w-md text-gray-600 text-base md:text-lg leading-relaxed">
+                Hear from homeowners across Gujarat who trusted DreamNest Wood
+                to design, craft, and deliver their dream living spaces.
+              </p>
+            </div>
           </div>
         </section>
 

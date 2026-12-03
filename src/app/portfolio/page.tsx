@@ -5,8 +5,18 @@ import Navbar from "../../components/navbar";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, X, Maximize2 } from "lucide-react";
 
-const projects = [
+type Project = {
+  id: number;
+  title: string;
+  category: string;
+  location: string;
+  description: string;
+  image: string;
+};
+
+const projects: Project[] = [
   {
     id: 1,
     title: "Fluted Oak Living Room",
@@ -93,6 +103,7 @@ const categories = [
 
 export default function PortfolioPage() {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const filteredProjects =
     activeCategory === "All"
@@ -105,45 +116,43 @@ export default function PortfolioPage() {
 
       <main className="bg-[#F8F6F2] min-h-screen overflow-hidden">
         {/* Hero */}
-        <section className="pt-40 pb-16 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
-          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
+        <section className="pt-40 pb-14 relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6 lg:px-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[#E7DCC8]">
+              <div>
+                <p className="text-[#C89B63] uppercase tracking-[8px] text-xs md:text-sm font-medium">
+                  Our Portfolio
+                </p>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-            <p className="text-[#C89B63] uppercase tracking-[8px] text-sm font-medium">
-              Our Portfolio
-            </p>
+                <h1 className="font-editorial text-[#1A1A1A] font-semibold leading-[0.95] mt-5 text-6xl md:text-8xl">
+                  Luxury{" "}
+                  <span className="italic font-normal text-[#C89B63]">
+                    Projects
+                  </span>
+                </h1>
+              </div>
 
-            <h1 className="text-[#1A1A1A] font-black leading-[0.9] mt-6">
-              <span className="block text-6xl md:text-8xl lg:text-9xl">
-                Luxury
-              </span>
-
-              <span className="block text-[#C89B63] text-6xl md:text-8xl lg:text-9xl">
-                Projects
-              </span>
-            </h1>
-
-            <p className="max-w-3xl mt-8 text-gray-600 text-lg leading-relaxed">
-              Explore our curated portfolio of completed residences across
-              Gujarat—from bespoke living rooms and modular kitchens to turnkey
-              villas crafted by DreamNest Wood.
-            </p>
+              <p className="max-w-md text-gray-600 text-base md:text-lg leading-relaxed">
+                Explore our curated portfolio of completed residences across
+                Gujarat—from bespoke living rooms and modular kitchens to
+                turnkey villas crafted by DreamNest Wood.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Categories */}
         <section className="pb-12">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="flex flex-wrap gap-3">
               {categories.map((item) => (
                 <button
                   key={item}
                   onClick={() => setActiveCategory(item)}
-                  className={`px-6 py-3 rounded-full border transition-all duration-300 shadow-sm font-medium ${
+                  className={`px-6 py-2.5 rounded-full border text-sm transition-all duration-300 font-medium ${
                     activeCategory === item
-                      ? "bg-[#C89B63] text-white border-[#C89B63]"
-                      : "bg-white border-[#E7DCC8] text-[#1A1A1A] hover:bg-[#C89B63] hover:text-white"
+                      ? "bg-[#1A1A1A] text-white border-[#1A1A1A] shadow-md"
+                      : "bg-white border-[#E7DCC8] text-[#1A1A1A] hover:border-[#C89B63]"
                   }`}
                 >
                   {item}
@@ -156,46 +165,52 @@ export default function PortfolioPage() {
         {/* Portfolio Grid */}
         <section className="pb-24">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {filteredProjects.map((project) => (
                 <div
                   key={project.id}
-                  className="group overflow-hidden rounded-[30px] bg-white border border-[#E7DCC8] shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_25px_80px_rgba(201,155,99,0.15)] transition-all duration-500"
+                  onClick={() => setSelectedProject(project)}
+                  className="group cursor-pointer overflow-hidden rounded-[28px] bg-white border border-[#E7DCC8] shadow-[0_10px_35px_rgba(0,0,0,0.04)] hover:border-[#C89B63] hover:shadow-[0_25px_70px_rgba(201,155,99,0.16)] transition-all duration-500 flex flex-col justify-between"
                 >
-                  <div className="relative h-[280px] overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[#C89B63] text-xs uppercase tracking-[2px] font-semibold">
-                        {project.category}
-                      </span>
-                      <span className="text-xs text-gray-500">
-                        {project.location}
-                      </span>
+                  <div>
+                    <div className="relative h-[270px] overflow-hidden">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover transition duration-700 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                      <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-[#1A1A1A] opacity-0 group-hover:opacity-100 transition-opacity shadow">
+                        <Maximize2 size={15} />
+                      </div>
                     </div>
 
-                    <h3 className="text-[#1A1A1A] text-xl font-bold mt-3">
-                      {project.title}
-                    </h3>
+                    <div className="p-6">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[#C89B63] text-[11px] uppercase tracking-[2.5px] font-semibold">
+                          {project.category}
+                        </span>
+                        <span className="text-xs text-gray-500">
+                          {project.location}
+                        </span>
+                      </div>
 
-                    <p className="text-gray-600 text-sm mt-2 leading-relaxed">
-                      {project.description}
-                    </p>
+                      <h3 className="font-editorial text-[#1A1A1A] text-2xl font-semibold mt-3">
+                        {project.title}
+                      </h3>
 
-                    <Link
-                      href="/contact"
-                      className="inline-block mt-5 text-[#C89B63] font-semibold text-sm hover:translate-x-1 transition-all"
-                    >
-                      Request Similar Design →
-                    </Link>
+                      <p className="text-gray-600 text-sm mt-2 leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6">
+                    <span className="inline-flex items-center gap-1.5 text-[#1A1A1A] group-hover:text-[#C89B63] font-semibold text-sm transition-colors">
+                      Inspect Project
+                      <ArrowUpRight size={15} className="text-[#C89B63]" />
+                    </span>
                   </div>
                 </div>
               ))}
@@ -216,6 +231,60 @@ export default function PortfolioPage() {
         </section>
       </main>
 
+      {/* Lightbox Modal */}
+      {selectedProject && (
+        <div
+          onClick={() => setSelectedProject(null)}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-4xl w-full bg-[#F8F6F2] border border-[#E7DCC8] rounded-[32px] overflow-hidden shadow-2xl grid md:grid-cols-12"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close modal"
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white border border-[#E7DCC8] flex items-center justify-center text-[#1A1A1A] hover:bg-[#C89B63] hover:text-white transition"
+            >
+              <X size={18} />
+            </button>
+
+            <div className="md:col-span-7 relative h-[280px] md:h-[440px]">
+              <Image
+                src={selectedProject.image}
+                alt={selectedProject.title}
+                fill
+                className="object-cover"
+              />
+            </div>
+
+            <div className="md:col-span-5 p-7 md:p-9 flex flex-col justify-between bg-white">
+              <div>
+                <span className="text-xs uppercase tracking-[3px] text-[#C89B63] font-semibold">
+                  {selectedProject.category} · {selectedProject.location}
+                </span>
+                <h2 className="font-editorial text-3xl md:text-4xl font-semibold text-[#1A1A1A] mt-3 leading-tight">
+                  {selectedProject.title}
+                </h2>
+                <div className="w-10 h-[2px] bg-[#C89B63] my-5" />
+                <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                  {selectedProject.description}
+                </p>
+              </div>
+
+              <Link
+                href="/contact"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1A1A1A] text-white font-semibold text-sm hover:bg-[#C89B63] transition-colors"
+              >
+                Request Similar Design
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </>
   );
@@ -224,10 +293,12 @@ export default function PortfolioPage() {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="text-center">
-      <h3 className="text-[#C89B63] text-4xl md:text-5xl font-bold">
+      <h3 className="font-editorial text-[#C89B63] text-5xl font-semibold">
         {value}
       </h3>
-      <p className="text-gray-600 mt-2 font-medium">{label}</p>
+      <p className="text-gray-600 text-xs uppercase tracking-[2.5px] mt-2 font-medium">
+        {label}
+      </p>
     </div>
   );
 }

@@ -25,9 +25,9 @@ export default function AboutPage() {
               About DreamNest
             </span>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-[#1A1A1A] mt-6">
+            <h1 className="font-editorial text-5xl md:text-7xl lg:text-8xl font-semibold text-[#1A1A1A] mt-6 leading-[0.95]">
               Crafting
-              <span className="block text-[#C89B63]">
+              <span className="block italic font-normal text-[#C89B63]">
                 Luxury Spaces
               </span>
             </h1>

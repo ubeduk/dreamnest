@@ -26,13 +26,13 @@ export default function ProcessPage() {
               Our Workflow
             </p>
 
-            <h1 className="font-black leading-[0.9] mt-6">
+            <h1 className="font-editorial font-semibold leading-[0.95] mt-6">
 
               <span className="block text-[#1A1A1A] text-6xl md:text-8xl lg:text-9xl">
                 Design
               </span>
 
-              <span className="block text-[#C89B63] text-6xl md:text-8xl lg:text-9xl">
+              <span className="block italic font-normal text-[#C89B63] text-6xl md:text-8xl lg:text-9xl">
                 Process
               </span>
 

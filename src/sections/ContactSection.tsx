@@ -8,6 +8,7 @@ import {
   MapPin,
   MessageCircle,
   CheckCircle2,
+  ArrowUpRight,
 } from "lucide-react";
 
 export default function ContactSection() {
@@ -29,91 +30,76 @@ export default function ContactSection() {
   const whatsappText = encodeURIComponent(
     `Hello DreamNest Wood! I would like to book a free interior consultation.\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email || "N/A"}\nProject Type: ${formData.projectType}\nDetails: ${formData.message || "Looking for turnkey interior design."}`
   );
+
   return (
     <section
       id="contact"
-      className="relative py-20 md:py-28 lg:py-32 bg-[#F8F6F2] overflow-hidden"
+      className="relative py-20 md:py-28 bg-[#F8F6F2] overflow-hidden"
     >
-      {/* Background Glow */}
-      <div className="absolute inset-0 overflow-hidden">
-
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
-
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#C89B63]/10 blur-[180px]" />
-
-      </div>
-
       <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
-
-        {/* Heading */}
+        {/* Editorial Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#E7DCC8]"
         >
-          <p className="text-[#C89B63] uppercase tracking-[6px] md:tracking-[8px] text-xs md:text-sm">
-            Contact Us
-          </p>
+          <div>
+            <p className="text-[#C89B63] uppercase tracking-[6px] text-xs md:text-sm font-medium">
+              Studio Concierge
+            </p>
+            <h1 className="mt-3 font-editorial text-5xl md:text-7xl font-semibold text-[#1A1A1A] leading-tight">
+              Let&apos;s Create Your{" "}
+              <span className="italic font-normal text-[#C89B63]">
+                Dream Space
+              </span>
+            </h1>
+          </div>
 
-          <h2 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A]">
-            Let's Create Your
-            <span className="block text-[#C89B63]">
-              Dream Space
-            </span>
-          </h2>
-
-          <p className="max-w-3xl mx-auto mt-6 text-gray-600 text-sm md:text-lg">
-            Ready to transform your home into a luxurious
-            masterpiece? Get in touch with DreamNest Wood.
+          <p className="max-w-md text-gray-600 text-sm md:text-base leading-relaxed">
+            Ready to transform your home into a luxurious masterpiece? Get in
+            touch with DreamNest Wood for a complimentary 2D layout &amp;
+            estimate.
           </p>
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mt-16 md:mt-20">
-
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 mt-14">
           {/* Contact Form */}
           <motion.div
-            initial={{
-              opacity: 0,
-              x: -40,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-white border border-[#E7DCC8] rounded-[35px] p-6 md:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
+            className="lg:col-span-7 bg-white border border-[#E7DCC8] rounded-[34px] p-7 md:p-10 shadow-[0_15px_50px_rgba(0,0,0,0.04)]"
           >
-            <h3 className="text-2xl md:text-3xl font-bold text-[#1A1A1A]">
+            <h2 className="font-editorial text-3xl md:text-4xl font-semibold text-[#1A1A1A]">
               Book Free Consultation
-            </h3>
+            </h2>
             <p className="mt-2 text-sm text-gray-500">
-              Share your floor plan or requirements and receive a complimentary 2D layout &amp; estimate.
+              Share your floor plan or requirements and receive a complimentary
+              2D layout &amp; estimate.
             </p>
 
             {submitted ? (
-              <div className="mt-8 rounded-2xl border border-[#C89B63]/30 bg-[#FFFDF9] p-6 text-center">
-                <CheckCircle2 size={40} className="mx-auto text-[#C89B63]" />
-                <h4 className="mt-4 text-xl font-bold text-[#1A1A1A]">
+              <div className="mt-8 rounded-3xl border border-[#C89B63]/35 bg-[#FFFDF9] p-8 text-center">
+                <CheckCircle2 size={44} className="mx-auto text-[#C89B63]" />
+                <h3 className="mt-4 font-editorial text-3xl font-semibold text-[#1A1A1A]">
                   Thank You, {formData.name}!
-                </h4>
-                <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+                </h3>
+                <p className="mt-2 text-sm text-gray-600 leading-relaxed max-w-md mx-auto">
                   Your consultation request for{" "}
                   <span className="font-semibold text-[#1A1A1A]">
                     {formData.projectType}
                   </span>{" "}
-                  is ready. Send it directly on WhatsApp for an instant response from our design team.
+                  is ready. Send it directly on WhatsApp for an instant response
+                  from our design team.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
                   <a
                     href={`https://wa.me/919537272095?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#25D366] text-white rounded-full font-semibold hover:bg-[#1ebe5b] transition"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] text-white rounded-full font-semibold hover:bg-[#1ebe5b] transition"
                   >
                     <MessageCircle size={18} />
                     Send via WhatsApp
@@ -130,7 +116,7 @@ export default function ContactSection() {
                         message: "",
                       });
                     }}
-                    className="px-6 py-3 border border-[#E7DCC8] rounded-full text-sm font-medium text-[#1A1A1A] hover:bg-[#F8F6F2] transition"
+                    className="px-6 py-3.5 border border-[#E7DCC8] rounded-full text-sm font-medium text-[#1A1A1A] hover:bg-[#F8F6F2] transition"
                   >
                     New Inquiry
                   </button>
@@ -138,53 +124,60 @@ export default function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5 mt-8">
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <input
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    placeholder="Full Name *"
+                    className="w-full h-14 px-5 rounded-2xl bg-[#F8F6F2]/60 border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63] focus:bg-white transition"
+                  />
 
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  placeholder="Full Name *"
-                  className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-                />
+                  <input
+                    type="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
+                    placeholder="Phone / WhatsApp Number *"
+                    className="w-full h-14 px-5 rounded-2xl bg-[#F8F6F2]/60 border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63] focus:bg-white transition"
+                  />
+                </div>
 
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  placeholder="Email Address"
-                  className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-                />
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    placeholder="Email Address"
+                    className="w-full h-14 px-5 rounded-2xl bg-[#F8F6F2]/60 border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63] focus:bg-white transition"
+                  />
 
-                <input
-                  type="tel"
-                  required
-                  value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
-                  placeholder="Phone / WhatsApp Number *"
-                  className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-                />
-
-                <select
-                  value={formData.projectType}
-                  onChange={(e) =>
-                    setFormData({ ...formData, projectType: e.target.value })
-                  }
-                  className="w-full h-14 px-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
-                >
-                  <option value="2 BHK Interior">2 BHK Interior</option>
-                  <option value="3 BHK Interior">3 BHK Interior</option>
-                  <option value="4 BHK Interior">4 BHK Interior</option>
-                  <option value="Villa Interior">Villa / Bungalow Interior</option>
-                  <option value="Modular Kitchen">Modular Kitchen Only</option>
-                  <option value="Commercial / Office">Commercial / Office Space</option>
-                </select>
+                  <select
+                    value={formData.projectType}
+                    onChange={(e) =>
+                      setFormData({ ...formData, projectType: e.target.value })
+                    }
+                    className="w-full h-14 px-5 rounded-2xl bg-[#F8F6F2]/60 border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63] focus:bg-white transition"
+                  >
+                    <option value="2 BHK Interior">2 BHK Interior</option>
+                    <option value="3 BHK Interior">3 BHK Interior</option>
+                    <option value="4 BHK Interior">4 BHK Interior</option>
+                    <option value="Villa Interior">
+                      Villa / Bungalow Interior
+                    </option>
+                    <option value="Modular Kitchen">Modular Kitchen Only</option>
+                    <option value="Commercial / Office">
+                      Commercial / Office Space
+                    </option>
+                  </select>
+                </div>
 
                 <textarea
                   rows={5}
@@ -193,141 +186,109 @@ export default function ContactSection() {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Tell us about your home, city, and timeline..."
-                  className="w-full p-5 rounded-xl bg-[#FAFAFA] border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63]"
+                  className="w-full p-5 rounded-2xl bg-[#F8F6F2]/60 border border-[#E7DCC8] text-[#1A1A1A] outline-none focus:border-[#C89B63] focus:bg-white transition"
                 />
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-[#C89B63] text-white rounded-full font-semibold hover:scale-[1.02] transition-all duration-300 shadow-lg"
+                  className="w-full py-4 bg-[#1A1A1A] hover:bg-[#C89B63] text-white rounded-full font-semibold transition-colors duration-300 shadow-lg inline-flex items-center justify-center gap-2"
                 >
                   Book Free Consultation
+                  <ArrowUpRight size={18} />
                 </button>
-
               </form>
             )}
           </motion.div>
 
-          {/* Contact Info */}
+          {/* Concierge Directory */}
           <motion.div
-            initial={{
-              opacity: 0,
-              x: 40,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className="lg:col-span-5 flex flex-col justify-between gap-5"
           >
-
-            {/* Phone */}
-            <div className="bg-white border border-[#E7DCC8] rounded-3xl p-6 shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
-
-              <div className="w-14 h-14 rounded-2xl bg-[#C89B63]/10 flex items-center justify-center">
-
-                <Phone
-                  size={26}
-                  className="text-[#C89B63]"
-                />
-
+            <div className="bg-white border border-[#E7DCC8] rounded-[34px] p-7 md:p-9 shadow-[0_15px_50px_rgba(0,0,0,0.04)] divide-y divide-[#E7DCC8]">
+              {/* Phone */}
+              <div className="pb-6 flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#F8F6F2] border border-[#E7DCC8] flex items-center justify-center shrink-0">
+                  <Phone size={20} className="text-[#C89B63]" />
+                </div>
+                <div>
+                  <h3 className="text-xs uppercase tracking-[3px] text-[#C89B63] font-semibold">
+                    Call Us
+                  </h3>
+                  <div className="mt-2 flex flex-col space-y-1 text-[#1A1A1A] font-medium">
+                    <a
+                      href="tel:+919537272095"
+                      className="hover:text-[#C89B63] transition"
+                    >
+                      +91 9537272095
+                    </a>
+                    <a
+                      href="tel:+919979909315"
+                      className="hover:text-[#C89B63] transition"
+                    >
+                      +91 9979909315
+                    </a>
+                  </div>
+                </div>
               </div>
 
-              <h3 className="mt-5 text-xl font-semibold text-[#1A1A1A]">
-                Call Us
-              </h3>
-
-              <div className="mt-2 flex flex-col space-y-1 text-gray-600">
-                <a
-                  href="tel:+919537272095"
-                  className="hover:text-[#C89B63] transition"
-                >
-                  +91 9537272095
-                </a>
-                <a
-                  href="tel:+919979909315"
-                  className="hover:text-[#C89B63] transition"
-                >
-                  +91 9979909315
-                </a>
+              {/* Email */}
+              <div className="py-6 flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#F8F6F2] border border-[#E7DCC8] flex items-center justify-center shrink-0">
+                  <Mail size={20} className="text-[#C89B63]" />
+                </div>
+                <div>
+                  <h3 className="text-xs uppercase tracking-[3px] text-[#C89B63] font-semibold">
+                    Email Us
+                  </h3>
+                  <a
+                    href="mailto:info@dreamnestwood.com"
+                    className="mt-2 block text-[#1A1A1A] font-medium hover:text-[#C89B63] transition"
+                  >
+                    info@dreamnestwood.com
+                  </a>
+                </div>
               </div>
 
+              {/* Address */}
+              <div className="pt-6 flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#F8F6F2] border border-[#E7DCC8] flex items-center justify-center shrink-0">
+                  <MapPin size={20} className="text-[#C89B63]" />
+                </div>
+                <div>
+                  <h3 className="text-xs uppercase tracking-[3px] text-[#C89B63] font-semibold">
+                    Visit Us
+                  </h3>
+                  <p className="mt-2 text-[#1A1A1A] font-medium">
+                    Bhavnagar &amp; Across Gujarat, India
+                  </p>
+                </div>
+              </div>
             </div>
 
-            {/* Email */}
-            <div className="bg-white border border-[#E7DCC8] rounded-3xl p-6 shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
-
-              <div className="w-14 h-14 rounded-2xl bg-[#C89B63]/10 flex items-center justify-center">
-
-                <Mail
-                  size={26}
-                  className="text-[#C89B63]"
-                />
-
-              </div>
-
-              <h3 className="mt-5 text-xl font-semibold text-[#1A1A1A]">
-                Email Us
-              </h3>
-
-              <p className="mt-2 text-gray-600">
-                info@dreamnestwood.com
-              </p>
-
-            </div>
-
-            {/* Address */}
-            <div className="bg-white border border-[#E7DCC8] rounded-3xl p-6 shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
-
-              <div className="w-14 h-14 rounded-2xl bg-[#C89B63]/10 flex items-center justify-center">
-
-                <MapPin
-                  size={26}
-                  className="text-[#C89B63]"
-                />
-
-              </div>
-
-              <h3 className="mt-5 text-xl font-semibold text-[#1A1A1A]">
-                Visit Us
-              </h3>
-
-              <p className="mt-2 text-gray-600">
-                Gujarat, India
-              </p>
-
-            </div>
-
-            {/* WhatsApp */}
+            {/* WhatsApp Direct */}
             <a
               href="https://wa.me/919537272095"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5b] transition rounded-3xl py-5 text-white font-semibold shadow-lg"
+              className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5b] transition rounded-full py-5 text-white font-semibold shadow-lg"
             >
               <MessageCircle size={22} />
               Chat on WhatsApp
             </a>
-
           </motion.div>
-
         </div>
 
         {/* Google Map */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 40,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 md:mt-16"
+          className="mt-14"
         >
-          <div className="h-[250px] md:h-[450px] rounded-[35px] overflow-hidden border border-[#E7DCC8] shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
-
+          <div className="h-[260px] md:h-[420px] rounded-[34px] overflow-hidden border border-[#E7DCC8] shadow-[0_15px_50px_rgba(0,0,0,0.04)]">
             <iframe
               src="https://maps.google.com/maps?q=Bhavnagar,Gujarat&t=&z=13&ie=UTF8&iwloc=&output=embed"
               width="100%"
@@ -335,10 +296,8 @@ export default function ContactSection() {
               loading="lazy"
               className="border-0"
             />
-
           </div>
         </motion.div>
-
       </div>
     </section>
   );
