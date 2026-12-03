@@ -237,9 +237,20 @@ export default function ContactSection() {
                 Call Us
               </h3>
 
-              <p className="mt-2 text-gray-600">
-                +91 9537272095
-              </p>
+              <div className="mt-2 flex flex-col space-y-1 text-gray-600">
+                <a
+                  href="tel:+919537272095"
+                  className="hover:text-[#C89B63] transition"
+                >
+                  +91 9537272095
+                </a>
+                <a
+                  href="tel:+919979909315"
+                  className="hover:text-[#C89B63] transition"
+                >
+                  +91 9979909315
+                </a>
+              </div>
 
             </div>
 

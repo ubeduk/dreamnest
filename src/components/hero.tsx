@@ -25,7 +25,7 @@ export default function Hero() {
 
       <div className="relative z-20 max-w-7xl mx-auto px-5 md:px-8 lg:px-10">
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen pt-28">
+        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen pt-32 md:pt-36 pb-16">
 
           {/* LEFT CONTENT */}
           <div>
@@ -33,10 +33,27 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
+              className="flex flex-col items-start gap-4"
             >
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C89B63]/20 bg-white shadow-sm text-[#C89B63] text-sm uppercase tracking-[3px]">
-                Luxury Interior Studio
-              </span>
+              <div className="inline-flex items-center gap-4 px-5 py-2.5 rounded-2xl border border-[#C89B63]/25 bg-white shadow-sm">
+                <div className="relative w-12 h-12 shrink-0">
+                  <Image
+                    src="/images/dreamnest-logo.png"
+                    alt="DreamNest Wood Logo"
+                    fill
+                    priority
+                    className="object-contain"
+                  />
+                </div>
+                <div>
+                  <p className="text-[#1A1A1A] font-extrabold text-base md:text-lg tracking-[2px] uppercase leading-none">
+                    DreamNest <span className="text-[#C89B63]">Wood</span>
+                  </p>
+                  <p className="text-[#C89B63] text-[11px] uppercase tracking-[3px] mt-1 font-medium">
+                    Luxury Interior Studio
+                  </p>
+                </div>
+              </div>
             </motion.div>
 
             <motion.h1

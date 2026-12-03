@@ -188,9 +188,20 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
                     />
                   </div>
 
-                  <span className="pt-2">
-                    +91 9537272095
-                  </span>
+                  <div className="pt-1 flex flex-col space-y-1">
+                    <a
+                      href="tel:+919537272095"
+                      className="hover:text-[#C89B63] transition"
+                    >
+                      +91 9537272095
+                    </a>
+                    <a
+                      href="tel:+919979909315"
+                      className="hover:text-[#C89B63] transition"
+                    >
+                      +91 9979909315
+                    </a>
+                  </div>
 
                 </div>
 
