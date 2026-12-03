@@ -168,27 +168,6 @@ export default function BeforeAfterSection() {
 
         </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 40,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{ once: true }}
-          className="text-center mt-16 md:mt-20"
-        >
-          <Link
-            href="/contact"
-            className="inline-block px-10 py-4 bg-[#C89B63] text-white rounded-full font-semibold shadow-[0_10px_30px_rgba(201,155,99,0.25)] hover:scale-105 transition-all duration-300"
-          >
-            Start Your Transformation
-          </Link>
-        </motion.div>
-
       </div>
     </section>
   );
